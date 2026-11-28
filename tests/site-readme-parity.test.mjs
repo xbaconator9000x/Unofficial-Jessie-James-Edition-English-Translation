@@ -43,11 +43,13 @@ assert.ok(workflow.includes("Build verified secondary launcher"), "Deployment mu
 assert.ok(html.includes('<a href="launcher.html">@xbaconator9000x</a>'), "The existing secondary launcher link must remain");
 assert.ok(content("site/build_secondary_launcher.py").includes('data-patch-base="launcher-patches/"'), "Legacy launcher must route its verified patches independently");
 const compare = html.match(/<section class="window" id="two-english-versions">[\s\S]*?<\/section>/)[0];
-assert.ok(compare.includes("<h2>Two English Versions?</h2>") && compare.includes("<h3>Which version is better?</h3>"));
+assert.ok(compare.includes("<h2>Translation history</h2>") && compare.includes("<h3>Two English Versions?</h3>") && compare.includes("<h3>Which version is better?</h3>"));
 assert.ok(compare.includes('<a href="#releases">Unofficial English Translation</a>'));
 assert.ok(compare.includes('https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19'));
 assert.ok(compare.includes('https://x.com/RasenVolt') && compare.includes("17/11/2026") && compare.includes("27/11/2026"));
 assert.ok(compare.includes("<strong><u>the definitive release</u></strong>"));
+assert.ok(compare.includes("without explicit permission") && compare.includes("Google Translate as a starting point"), "Keep the approved translation history and methodology together");
+assert.ok(html.indexOf('id="choose-version"') < html.indexOf('id="official"') && html.indexOf('id="two-english-versions"') > html.indexOf('id="english-screenshots"'), "Lead with choices and move the history below the galleries");
 const releaseDocs = content("docs/RELEASE-v1.04.md");
 for (const [label, text] of [["README",readme],["website",html],["release notes",releaseDocs],["manifest",JSON.stringify(english.changelog)]]) {
   assert.ok(!/escape rope|cuerda huida/i.test(text), label + ": unimplemented feature must not be advertised");

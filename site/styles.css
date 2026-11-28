@@ -195,7 +195,7 @@ strong { color: var(--white); font-weight: 700; }
   .game-title p { font-size: 17px; }
   .version { font-size: 14px; gap: 2px 11px; }
   .main-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .main-menu a:last-child { grid-column: 1 / -1; }
+  .main-menu a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .main-menu a { padding: 8px 5px; font-size: 12px; gap: 5px; min-height: 47px; }
   .window h2 { font-size: 14px; line-height: 1.7; padding: 11px 12px; }
   .window-body { padding: 17px 16px; }
@@ -247,3 +247,26 @@ strong { color: var(--white); font-weight: 700; }
 /* The download controls remain in the source for an eventual approved reopening. */
 .suspension-notice { margin: 18px 0 20px; padding: 16px 18px; border: 3px solid var(--red); background: var(--panel); text-align: center; font: 600 19px/1.5 var(--body-font); }
 body[data-downloads-suspended="true"] .patcher-controls { display: none; }
+
+/* Lead with the three editions, using the same dialogue-window styling. */
+.project-intro { max-width: 660px; margin: 14px auto 0; font-size: 17px; }
+.edition-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px; }
+.edition-choice { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 15px 13px; border: 2px solid #777; background: var(--black); }
+.edition-choice.recommended { border-color: var(--red); }
+.edition-choice h3 { padding: 0; border: 0; margin: 0 0 10px; font-family: var(--body-font); font-size: 21px; line-height: 1.2; font-weight: 700; }
+.edition-choice p { font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
+.edition-choice .choice-base { font-size: 14px; color: var(--muted); margin-top: auto; }
+.choice-badge { display: inline-block; margin-bottom: 9px; padding: 3px 7px; background: var(--red); color: var(--white); font-size: 13px; line-height: 1.3; font-weight: 700; }
+.edition-choice .menu-button { width: 100%; text-align: center; min-height: 44px; margin-top: 2px; }
+.secondary-button { background: var(--black); }
+.secondary-button:hover { background: var(--red); }
+.original-links { line-height: 1.5; }
+.original-links a, .back-to-versions a { color: #ff6779; }
+.back-to-versions { margin-top: 15px; }
+@media (max-width: 620px) {
+  .edition-choices { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .edition-choice { padding: 13px 14px; }
+  .edition-choice h3 { font-size: 20px; margin-bottom: 8px; }
+  .edition-choice p { margin-bottom: 9px; }
+  .project-intro { font-size: 16px; }
+}

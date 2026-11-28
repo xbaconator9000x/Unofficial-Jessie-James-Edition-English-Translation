@@ -44,10 +44,26 @@ assert.equal(upgrade[0].from,publicV10);
 assert.equal(upgrade[upgrade.length-1].to,en.target);
 assert.equal(findRoute(es.patches,publicV10,es.target),null);
 const html=read("index.html"), nav=html.match(/<nav class="main-menu"[\s\S]*?<\/nav>/)[0];
-assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),[...html.matchAll(/<section class="window" id="([^"]+)"/g)].map(x=>x[1]));
+const sectionIds = [...html.matchAll(/<section class="window" id="([^"]+)"/g)].map(x=>x[1]);
+assert.deepEqual(sectionIds, ["choose-version", "official", "releases", "spanish", "story", "translation", "screenshots", "english-screenshots", "fanart", "report", "two-english-versions", "changelog"]);
+const chooser = html.match(/<section class="window" id="choose-version"[\s\S]*?<\/section>/)[0];
+const cards = [...chooser.matchAll(/<article class="edition-choice[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(x=>x[1]);
+assert.equal(cards.length, 3);
+assert.deepEqual(cards.map(card=>card.match(/href="#([^"]+)"/)[1]), ["official", "releases", "spanish"]);
+assert.ok(cards[0].includes("Recommended for English players") && cards[0].includes("Official English v1.1"));
+assert.ok(cards[1].includes("Spanish FINAL v1.1") && cards[2].includes("FINAL v1.1 en español"));
+assert.ok(chooser.includes("official English translation") && chooser.includes("original Spanish release"));
+assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),sectionIds.slice(4));
+assert.ok(html.includes("Original game by MrNightology: v1.1") && html.includes("My QoL patches: v1.04"));
+for (const id of ["official", "releases", "spanish"]) {
+  const section = html.match(new RegExp('<section class="window" id="'+id+'">[\\s\\S]*?<\\/section>'))[0];
+  assert.ok(section.includes('href="#choose-version"'), id + " must link back to the version selector");
+}
+assert.ok(html.includes("These screenshots are from my unofficial English localisation, not RasenVolt's official translation."));
+assert.ok(html.includes("<figcaption>Boat heist dialogue</figcaption>"));
 for(const id of ["rom-file","patch-file","patch-run","patch-download","patch-status","patch-log","copy-report","rom-info","latest-version","hosted-patch-status"]) { for(const prefix of ['','es-','official-']) assert.equal([...html.matchAll(new RegExp('id="'+prefix+id+'"','g'))].length,1); }
 assert.equal(read("spanish-patcher.mjs").includes('patches/spanish-releases.json'),true);
 const gallery=html.match(/<section class="window" id="english-screenshots">[\s\S]*?<\/section>/)[0];
 assert.deepEqual([...gallery.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]),["english-featured-gameplay.gif","english-dialogue.gif","english-train-dialogue.gif","english-rocket-base.gif","english-team-rocket-motto.gif","english-battle-mode.gif","english-hard-mode.gif","english-exp-all.png","english-save-mode.png","english-battle-qol.gif","english-battle-qol-2.gif","pokerail-english-map.jpg"]);
-assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,11);
+assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,8);
 console.log("Three independent edition routes, navigation order and separate controls passed");

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Pokémon Team Rocket: Jessie & James Edition v1.1, QoL patches for the original Spanish game, the official English translation and my unofficial English translation.">
+  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition v1.1 in Spanish, official English and unofficial English.">
   <title>Team Rocket: Jessie & James Edition | QoL &amp; Translation</title>
   <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/7/71/Team_Rocket_Logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +12,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pokémon Team Rocket: Jessie &amp; James Edition -- QoL &amp; Translation">
-  <meta property="og:description" content="English localisation, ROM patcher and fan cover art for Jessie &amp; James Edition. Fan cover artwork by SnowMudK99, used with permission.">
+  <meta property="og:description" content="Unofficial QoL enhancements for the Spanish game and both English translations of Jessie &amp; James Edition. Fan cover artwork by SnowMudK99, used with permission.">
   <meta property="og:image" content="https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/media/jessie-james-cover-snowmudk99.jpg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1536">
   <meta property="og:image:alt" content="Unofficial fan cover art by SnowMudK99">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="player.js?v=4" defer></script>
   <script type="module" src="patcher.mjs"></script>
   <script type="module" src="spanish-patcher.mjs"></script>
@@ -33,30 +33,131 @@
       <div class="game-title">
         <div class="title-strip">POKÉMON TEAM ROCKET</div>
         <h1>Jessie &amp; James<br><span>Edition</span></h1>
-        <p>QoL &amp; English Localisation</p>
+        <p>Quality of Life &amp; English Localisation</p>
       </div>
-      <p class="version"><span>Original Spanish game by MrNightology</span><span>v1.1</span></p>
+      <p class="version"><span>Original game by MrNightology: v1.1</span><span>My QoL patches: v1.04</span></p>
+      <p class="project-intro">An unofficial enhancement project for MrNightology's Jessie &amp; James Edition, offering quality-of-life (QoL) improvements for the original Spanish game and both English translations.</p>
     </header>
 
-    <div class="music-strip" role="group" aria-label="Title music">
-      <button type="button" id="music-toggle" aria-pressed="false">♪ Play theme</button>
-    </div>
-
-    <nav class="main-menu" aria-label="Website menu">
-      <a href="#story">Game</a>
-      <a href="#two-english-versions">Two English Versions?</a>
-      <a href="#translation">Translation &amp; QoL</a>
-      <a href="#screenshots">Spanish Screenshots</a>
-      <a href="#english-screenshots">English Screenshots</a>
-      <a href="#fanart">Fan art</a>
-      <a href="#report">Bug reports</a>
-      <a href="#official">Official English QoL</a>
-      <a href="#releases">Unofficial English</a>
-      <a href="#spanish">Español QoL</a>
-      <a href="#changelog">Changelogs</a>
-    </nav>
-
     <main id="content">
+      <section class="window" id="choose-version" aria-labelledby="choose-title">
+        <h2 id="choose-title">Choose your version</h2>
+        <div class="window-body">
+          <p>All three v1.04 patches include my <a href="#translation">quality-of-life improvements</a> and applicable bug fixes. Choose the version you want to play.</p>
+          <div class="edition-choices">
+            <article class="edition-choice recommended">
+              <span class="choice-badge">Recommended for English players</span>
+              <h3>Official English + QoL</h3>
+              <p>RasenVolt's official translation with my gameplay improvements. Preserves the developer's original dialogue and characterisation.</p>
+              <p class="small choice-base"><strong>Requires:</strong> Official English v1.1.</p>
+              <a class="menu-button" href="#official" aria-label="Get the Official English + QoL patch">Get patch</a>
+            </article>
+            <article class="edition-choice">
+              <h3>Unofficial English + QoL</h3>
+              <p>My alternative English localisation, inspired by the anime, with the same gameplay improvements.</p>
+              <p class="small choice-base"><strong>Requires:</strong> Spanish FINAL v1.1 or a supported earlier unofficial English build.</p>
+              <a class="menu-button secondary-button" href="#releases" aria-label="Get the Unofficial English + QoL patch">Get patch</a>
+            </article>
+            <article class="edition-choice" lang="es">
+              <h3>Español + QoL</h3>
+              <p>Los diálogos originales en español, con mis mejoras de calidad de vida y correcciones de localización.</p>
+              <p class="small choice-base"><strong>Requiere:</strong> FINAL v1.1 en español o una versión anterior del parche español QoL.</p>
+              <a class="menu-button secondary-button" href="#spanish" aria-label="Obtener el parche Español + QoL">Obtener parche</a>
+            </article>
+          </div>
+          <p class="small original-links">Prefer the game without my changes? Get the <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official English translation</a> or the <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">original Spanish release</a>. <a href="#two-english-versions">Read about the two English versions.</a></p>
+        </div>
+      </section>
+
+      <div class="music-strip" role="group" aria-label="Title music">
+        <button type="button" id="music-toggle" aria-pressed="false">♪ Play theme</button>
+      </div>
+
+      <nav class="main-menu" aria-label="More about the game and patches">
+        <a href="#story">Game</a>
+        <a href="#translation">QoL features</a>
+        <a href="#screenshots">Spanish Screenshots</a>
+        <a href="#english-screenshots">Unofficial English Screenshots</a>
+        <a href="#fanart">Fan art</a>
+        <a href="#report">Bug reports</a>
+        <a href="#two-english-versions">Translation history</a>
+        <a href="#changelog">Changelogs</a>
+      </nav>
+
+      <section class="window" id="official">
+        <h2>Official English + QoL</h2>
+        <div class="window-body">
+          <p><strong>Latest QoL patch for official English: v<span id="official-latest-version">1.04</span></strong></p>
+          <p class="small" id="official-hosted-patch-status" role="status">Checking hosted patch availability…</p>
+          <p>The <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official English v1.1 translation</a> by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> is the recommended English version. My unofficial QoL patch adds gameplay improvements, trainer AI enhancements and applicable bug fixes while keeping RasenVolt's dialogue, translation scripting and splash screen. The Team Rocket theme music is included.</p>
+          <p class="small">Get the official English v1.1 ROM from the link above first (CRC32 9ED6BE84), not the Spanish or unofficial English ROM. Your ROM stays on your device. Nothing is uploaded to a server. Keep a backup of your original ROM and save before updating.</p>
+          <div class="patcher-controls">
+          <label for="official-rom-file"><strong>1. Choose ROM (.gba)</strong></label>
+          <input class="patch-input" id="official-rom-file" type="file" accept=".gba,application/octet-stream">
+          <p id="official-rom-info" class="small">Choose a ROM to check compatibility.</p>
+          <details><summary>Optional -- use a patch file you already downloaded</summary><label for="official-patch-file">Choose matching BPS patch</label><input class="patch-input" id="official-patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">For a single-step update only. Leave empty to use the hosted patch automatically.</p></details>
+          <p><button class="menu-button" id="official-patch-run" type="button" disabled>2. Patch &amp; download ROM</button> <button class="menu-button" id="official-patch-download" type="button" disabled>Download BPS patch</button></p>
+          <p id="official-patch-status" role="status" aria-live="polite"></p>
+          <pre id="official-patch-log" class="patch-log" aria-label="Patch diagnostic report" tabindex="0"></pre>
+          <p><button class="menu-button" id="official-copy-report" type="button">Download diagnostic report</button></p>
+          <p class="small">If patching fails, send the diagnostic report with your <a href="https://tally.so/r/M1N2oE">private bug report</a>. Do not send ROM files. No pre-patched ROMs are distributed.</p>
+          <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
+          </div>
+          <p class="small back-to-versions"><a href="#choose-version">Choose another version</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="releases">
+        <h2>Unofficial English + QoL</h2>
+        <div class="window-body">
+          <p><strong>Latest unofficial English + QoL patch: v<span id="latest-version">1.04</span></strong></p>
+          <p class="small" id="hosted-patch-status" role="status">Checking hosted patch availability…</p>
+          <p>My anime-inspired English localisation with all of my QoL additions.</p>
+          <p>Choose the <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">original Spanish FINAL v1.1 ROM</a> or an earlier unofficial English release, including v1.03.2 and the Aqua ship hotfix. The patcher verifies your ROM and updates it to v1.04. The official English translation and a clean FireRed ROM won't work here.</p>
+          <p class="small">Your ROM stays on your device. Nothing is uploaded to a server. Keep a backup of your original ROM and save before updating.</p>
+          <div class="patcher-controls">
+          <label for="rom-file"><strong>1. Choose ROM (.gba)</strong></label>
+          <input class="patch-input" id="rom-file" type="file" accept=".gba,application/octet-stream">
+          <p id="rom-info" class="small">Choose a ROM to check compatibility.</p>
+          <details><summary>Optional -- use a patch file you already downloaded</summary><label for="patch-file">Choose matching BPS patch</label><input class="patch-input" id="patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">For a single-step update only. Leave empty to use the hosted patch automatically.</p></details>
+          <p><button class="menu-button" id="patch-run" type="button" disabled>2. Patch &amp; download ROM</button> <button class="menu-button" id="patch-download" type="button" disabled>Download BPS patch</button></p>
+          <p id="patch-status" role="status" aria-live="polite"></p>
+          <pre id="patch-log" class="patch-log" aria-label="Patch diagnostic report" tabindex="0"></pre>
+          <p><button class="menu-button" id="copy-report" type="button">Download diagnostic report</button></p>
+          <p class="small">If patching fails, send the diagnostic report with your <a href="https://tally.so/r/M1N2oE">private bug report</a>. Do not send ROM files. No pre-patched ROMs are distributed.</p>
+          <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
+          </div>
+          <p class="small back-to-versions"><a href="#choose-version">Choose another version</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="spanish">
+        <h2 lang="es">Español + QoL</h2>
+        <div class="window-body" lang="es">
+          <p>Este parche mantiene los diálogos originales de MrNightology en español y añade mis mejoras de calidad de vida y correcciones de errores. No es una nueva traducción.</p>
+          <p><strong>Modo difícil opcional</strong> -- He escrito scripts propios para mejorar la IA de los entrenadores, he ampliado sus equipos y he dado más variedad a sus movimientos, sin subir los niveles ni imponer restricciones al jugador.</p>
+          <p><strong>Otras mejoras incluidas</strong> -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.</p>
+          <p>Novedades de v1.04: correcciones de errores, mejoras de IA y clases de entrenadores, restauración de la localización oficial en español de textos de movimientos, habilidades, Pokédex y mensajes de combate, y correcciones de los gráficos de la interfaz. Los textos originales de MrNightology se mantienen.</p>
+          <p><strong>Parche de mejoras para la versión en español: v<span id="es-latest-version">1.04</span></strong></p>
+          <p class="small" id="es-hosted-patch-status" role="status">Comprobando la disponibilidad del parche…</p>
+          <p>Selecciona la <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español</a> o una versión anterior del parche español QoL. El parcheador actualizará a v1.04. No utilices FireRed sin modificar ni una versión inglesa.</p>
+          <p class="small">La ROM no sale de tu dispositivo. Guarda una copia de la ROM original y de tu partida antes de aplicar el parche.</p>
+          <div class="patcher-controls">
+          <label for="es-rom-file"><strong>1. Selecciona tu ROM (.gba)</strong></label>
+          <input class="patch-input" id="es-rom-file" type="file" accept=".gba,application/octet-stream">
+          <p id="es-rom-info" class="small">Selecciona una ROM para comprobar su compatibilidad.</p>
+          <details><summary>Opcional -- utilizar un parche que ya has descargado</summary><label for="es-patch-file">Selecciona el parche BPS de la versión española</label><input class="patch-input" id="es-patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">Solo para una actualización de un paso. Si no seleccionas ningún archivo, el parcheador utilizará el parche de esta web.</p></details>
+          <p><button class="menu-button" id="es-patch-run" type="button" disabled>2. Aplicar parche y descargar ROM</button> <button class="menu-button" id="es-patch-download" type="button" disabled>Descargar parche BPS</button></p>
+          <p id="es-patch-status" role="status" aria-live="polite"></p>
+          <pre id="es-patch-log" class="patch-log" aria-label="Informe de diagnóstico" tabindex="0"></pre>
+          <p><button class="menu-button" id="es-copy-report" type="button">Descargar informe de diagnóstico</button></p>
+          <p class="small">Si encuentras algún problema, puedes adjuntar el informe al <a href="https://tally.so/r/M1N2oE">formulario privado de errores</a>. No envíes archivos ROM. No distribuyo ROMs ya parcheadas.</p>
+          <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
+          </div>
+          <p class="small back-to-versions"><a href="#choose-version">Elegir otra versión</a></p>
+        </div>
+      </section>
+
       <section class="window" id="story">
         <h2>What is Jessie &amp; James Edition?</h2>
         <div class="window-body">
@@ -75,25 +176,10 @@
         </div>
       </section>
 
-      <section class="window" id="two-english-versions">
-        <h2>Two English Versions?</h2>
-        <div class="window-body">
-          <p>There are two English releases for Pokémon Team Rocket: Jessie &amp; James Edition. My <a href="#releases">Unofficial English Translation</a>, which was released on 17/11/2026, and the <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">Official English Translation</a> by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a>, which was released on 27/11/2026.</p>
-          <p>I created my version without explicit permission from MrNightology. I started development in June 2026, prior to the official Spanish v1.1 release. I attempted to get approval from MrNightology very late in development, but when I didn't hear back from him, I went ahead and released my patch anyway. However, MrNightology requested that I not proceed with the release, as RasenVolt was already working on the official translation. Unfortunately, I had already published my translation by the time I saw his request. As such, I suspended downloads for my unofficial English translation until after RasenVolt's official translation was released.</p>
-          <p>Now that the official translation has been released, I've added support for it so that players can enjoy my original Quality of Life (QoL) improvements in the official release! I've since reinstated downloads for my unofficial English translation.</p>
-          <h3>Which version is better?</h3>
-          <p>The official translation by RasenVolt is <strong><u>the definitive release</u></strong> of MrNightology's original game! It follows the original Spanish text precisely and preserves MrNightology's intent in its wording and characterisation.</p>
-          <p>The unofficial translation takes more liberties with the characters' voices. As someone who isn't fluent in Spanish, I took heavy inspiration from the anime to guide my translation and interpretation of the characters. The result is that the voices of the core characters in the game are heavily inspired by their characterisation in the English anime, in a way that the official translation doesn't replicate, for better or worse. This also means that my translation may deviate from some of MrNightology's original intent and characterisation.</p>
-          <p>But which version is better? That comes down to personal taste. If you're unsure, I suggest you go with the official release, as it captures the developer's vision far more accurately than my translation.</p>
-        </div>
-      </section>
-
       <section class="window" id="translation">
-        <h2>Quality of life and translation</h2>
+        <h2>Quality-of-life features</h2>
         <div class="window-body">
-          <p>The official English translation of Jessie &amp; James Edition by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> was released on 27 November 2026. With v1.04, I've adapted my QoL features and bug fixes for that translation as well as updating my unofficial English translation and the Spanish QoL patch.</p>
-          <p>The official English QoL patch retains the original translation and splash screen, with the Team Rocket theme music added. My unofficial localisation remains a separate option. I'm not affiliated with the original developer.</p>
-          <p>I extracted the Spanish text and replaced matching FireRed lines with their official English versions. For the rest, I used Google Translate as a starting point, then went through the dialogue with the anime as a reference for the characters' voices. I also fixed text wrapping and page breaks where needed.</p>
+          <p>These are my additions, independent of MrNightology's original game and RasenVolt's official translation.</p>
           <h3>Quality of life</h3>
           <p>These are the gameplay options and conveniences I've added across all three editions:</p>
           <ul class="plain-list">
@@ -136,12 +222,12 @@
       </section>
 
       <section class="window" id="english-screenshots">
-        <h2>English Screenshots</h2>
+        <h2>Unofficial English Screenshots</h2>
         <div class="window-body">
-          <p>These are screenshots from my English build. They show the current translation and some of the quality of life additions included in the patch.</p>
+          <p>These screenshots are from my unofficial English localisation, not RasenVolt's official translation. They also show the quality-of-life additions shared across all three patches.</p>
           <figure class="screenshot featured-gameplay">
             <a href="english-featured-gameplay.gif" target="_blank" rel="noopener noreferrer"><img src="english-featured-gameplay.gif" alt="English gameplay animation" width="720" height="480" loading="eager"></a>
-            <figcaption>English build gameplay</figcaption>
+            <figcaption>Unofficial English gameplay</figcaption>
           </figure>
           <h3>English dialogue and gameplay</h3>
           <div class="battle-gallery">
@@ -228,73 +314,19 @@
         </div>
       </section>
 
-      <section class="window" id="official">
-        <h2>Official English QoL</h2>
+      <section class="window" id="two-english-versions">
+        <h2>Translation history</h2>
         <div class="window-body">
-          <p><strong>Latest official English QoL patch: v<span id="official-latest-version">1.04</span></strong></p>
-          <p class="small" id="official-hosted-patch-status" role="status">Checking hosted patch availability…</p>
-          <p>The <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official English v1.1 translation</a> by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> is now supported. This patch adds my QoL features, trainer AI enhancements and applicable bug fixes while keeping the official dialogue, original translation scripting and splash screen. The Team Rocket theme music is included.</p>
-          <p class="small">Requires the official English v1.1 ROM (CRC32 9ED6BE84), not the Spanish or unofficial English ROM. Your ROM stays on your device. Nothing is uploaded to a server. Keep a backup of your original ROM and save before updating.</p>
-          <div class="patcher-controls">
-          <label for="official-rom-file"><strong>1. Choose ROM (.gba)</strong></label>
-          <input class="patch-input" id="official-rom-file" type="file" accept=".gba,application/octet-stream">
-          <p id="official-rom-info" class="small">Choose a ROM to check compatibility.</p>
-          <details><summary>Optional -- use a patch file you already downloaded</summary><label for="official-patch-file">Choose matching BPS patch</label><input class="patch-input" id="official-patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">For a single-step update only. Leave empty to use the hosted patch automatically.</p></details>
-          <p><button class="menu-button" id="official-patch-run" type="button" disabled>2. Patch &amp; download ROM</button> <button class="menu-button" id="official-patch-download" type="button" disabled>Download BPS patch</button></p>
-          <p id="official-patch-status" role="status" aria-live="polite"></p>
-          <pre id="official-patch-log" class="patch-log" aria-label="Patch diagnostic report" tabindex="0"></pre>
-          <p><button class="menu-button" id="official-copy-report" type="button">Download diagnostic report</button></p>
-          <p class="small">If patching fails, send the diagnostic report with your <a href="https://tally.so/r/M1N2oE">private bug report</a>. Do not send ROM files. No pre-patched ROMs are distributed.</p>
-          <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
-          </div>
-        </div>
-      </section>
-
-      <section class="window" id="releases">
-        <h2>Unofficial English translation</h2>
-        <div class="window-body">
-          <p><strong>Latest unofficial English patch: v<span id="latest-version">1.04</span></strong></p>
-          <p class="small" id="hosted-patch-status" role="status">Checking hosted patch availability…</p>
-          <p>Choose the original Spanish FINAL v1.1 ROM or an earlier unofficial English release, including v1.03.2 and the Aqua ship hotfix. The patcher verifies your ROM and updates it to v1.04. The official English translation and a clean FireRed ROM won't work here.</p>
-          <p class="small">Your ROM stays on your device. Nothing is uploaded to a server. Keep a backup of your original ROM and save before updating.</p>
-          <div class="patcher-controls">
-          <label for="rom-file"><strong>1. Choose ROM (.gba)</strong></label>
-          <input class="patch-input" id="rom-file" type="file" accept=".gba,application/octet-stream">
-          <p id="rom-info" class="small">Choose a ROM to check compatibility.</p>
-          <details><summary>Optional -- use a patch file you already downloaded</summary><label for="patch-file">Choose matching BPS patch</label><input class="patch-input" id="patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">For a single-step update only. Leave empty to use the hosted patch automatically.</p></details>
-          <p><button class="menu-button" id="patch-run" type="button" disabled>2. Patch &amp; download ROM</button> <button class="menu-button" id="patch-download" type="button" disabled>Download BPS patch</button></p>
-          <p id="patch-status" role="status" aria-live="polite"></p>
-          <pre id="patch-log" class="patch-log" aria-label="Patch diagnostic report" tabindex="0"></pre>
-          <p><button class="menu-button" id="copy-report" type="button">Download diagnostic report</button></p>
-          <p class="small">If patching fails, send the diagnostic report with your <a href="https://tally.so/r/M1N2oE">private bug report</a>. Do not send ROM files. No pre-patched ROMs are distributed.</p>
-          <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
-          </div>
-        </div>
-      </section>
-
-      <section class="window" id="spanish">
-        <h2>Prefer to play español?</h2>
-        <div class="window-body" lang="es">
-          <p>Si prefieres jugar a la versión original en español, he preparado otro parche para que también puedas disfrutar de las mejoras de calidad de vida que he añadido a mi versión inglesa, sin tener que jugar en inglés. El objetivo es mantener el juego de MrNightology en español y añadir esas mejoras, no hacer una nueva traducción.</p>
-          <p><strong>Modo difícil opcional</strong> -- He escrito scripts propios para mejorar la IA de los entrenadores, he ampliado sus equipos y he dado más variedad a sus movimientos, sin subir los niveles ni imponer restricciones al jugador.</p>
-          <p><strong>Otras mejoras incluidas</strong> -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.</p>
-          <p>Novedades de v1.04: correcciones de errores, mejoras de IA y clases de entrenadores, restauración de la localización oficial en español de textos de movimientos, habilidades, Pokédex y mensajes de combate, y correcciones de los gráficos de la interfaz. Los textos originales de MrNightology se mantienen.</p>
-          <p><strong>Parche de mejoras para la versión en español: v<span id="es-latest-version">1.04</span></strong></p>
-          <p class="small" id="es-hosted-patch-status" role="status">Comprobando la disponibilidad del parche…</p>
-          <p>Selecciona la ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español o una versión anterior del parche español QoL. El parcheador actualizará a v1.04. No utilices FireRed sin modificar ni una versión inglesa.</p>
-          <p class="small">La ROM no sale de tu dispositivo. Guarda una copia de la ROM original y de tu partida antes de aplicar el parche.</p>
-          <div class="patcher-controls">
-          <label for="es-rom-file"><strong>1. Selecciona tu ROM (.gba)</strong></label>
-          <input class="patch-input" id="es-rom-file" type="file" accept=".gba,application/octet-stream">
-          <p id="es-rom-info" class="small">Selecciona una ROM para comprobar su compatibilidad.</p>
-          <details><summary>Opcional -- utilizar un parche que ya has descargado</summary><label for="es-patch-file">Selecciona el parche BPS de la versión española</label><input class="patch-input" id="es-patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">Solo para una actualización de un paso. Si no seleccionas ningún archivo, el parcheador utilizará el parche de esta web.</p></details>
-          <p><button class="menu-button" id="es-patch-run" type="button" disabled>2. Aplicar parche y descargar ROM</button> <button class="menu-button" id="es-patch-download" type="button" disabled>Descargar parche BPS</button></p>
-          <p id="es-patch-status" role="status" aria-live="polite"></p>
-          <pre id="es-patch-log" class="patch-log" aria-label="Informe de diagnóstico" tabindex="0"></pre>
-          <p><button class="menu-button" id="es-copy-report" type="button">Descargar informe de diagnóstico</button></p>
-          <p class="small">Si encuentras algún problema, puedes adjuntar el informe al <a href="https://tally.so/r/M1N2oE">formulario privado de errores</a>. No envíes archivos ROM. No distribuyo ROMs ya parcheadas.</p>
-          <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
-          </div>
+          <h3>Two English Versions?</h3>
+          <p>There are two English releases for Pokémon Team Rocket: Jessie &amp; James Edition. My <a href="#releases">Unofficial English Translation</a>, which was released on 17/11/2026, and the <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">Official English Translation</a> by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a>, which was released on 27/11/2026.</p>
+          <p>I created my version without explicit permission from MrNightology. I started development in June 2026, prior to the official Spanish v1.1 release. I attempted to get approval from MrNightology very late in development, but when I didn't hear back from him, I went ahead and released my patch anyway. However, MrNightology requested that I not proceed with the release, as RasenVolt was already working on the official translation. Unfortunately, I had already published my translation by the time I saw his request. As such, I suspended downloads for my unofficial English translation until after RasenVolt's official translation was released.</p>
+          <p>Now that the official translation has been released, I've added support for it so that players can enjoy my original Quality of Life (QoL) improvements in the official release! I've since reinstated downloads for my unofficial English translation.</p>
+          <h3>Which version is better?</h3>
+          <p>The official translation by RasenVolt is <strong><u>the definitive release</u></strong> of MrNightology's original game! It follows the original Spanish text precisely and preserves MrNightology's intent in its wording and characterisation.</p>
+          <p>The unofficial translation takes more liberties with the characters' voices. As someone who isn't fluent in Spanish, I took heavy inspiration from the anime to guide my translation and interpretation of the characters. The result is that the voices of the core characters in the game are heavily inspired by their characterisation in the English anime, in a way that the official translation doesn't replicate, for better or worse. This also means that my translation may deviate from some of MrNightology's original intent and characterisation.</p>
+          <p>But which version is better? That comes down to personal taste. If you're unsure, I suggest you go with the official release, as it captures the developer's vision far more accurately than my translation.</p>
+          <h3>How I made my translation</h3>
+          <p>I extracted the Spanish text and replaced matching FireRed lines with their official English versions. For the rest, I used Google Translate as a starting point, then went through the dialogue with the anime as a reference for the characters' voices. I also fixed text wrapping and page breaks where needed.</p>
         </div>
       </section>
 

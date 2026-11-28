@@ -45,15 +45,16 @@ assert.equal(upgrade[upgrade.length-1].to,en.target);
 assert.equal(findRoute(es.patches,publicV10,es.target),null);
 const html=read("index.html"), nav=html.match(/<nav class="main-menu"[\s\S]*?<\/nav>/)[0];
 const sectionIds = [...html.matchAll(/<section class="window" id="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(sectionIds, ["choose-version", "official", "releases", "spanish", "story", "translation", "screenshots", "english-screenshots", "fanart", "report", "two-english-versions", "changelog"]);
+assert.deepEqual(sectionIds, ["choose-version", "story", "translation", "screenshots", "english-screenshots", "fanart", "official", "releases", "spanish", "report", "two-english-versions", "changelog"]);
 const chooser = html.match(/<section class="window" id="choose-version"[\s\S]*?<\/section>/)[0];
 const cards = [...chooser.matchAll(/<article class="edition-choice[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(x=>x[1]);
 assert.equal(cards.length, 3);
+assert.ok(html.indexOf('<div class="music-strip"') < html.indexOf(nav) && html.indexOf(nav) < html.indexOf(chooser), "Theme player and menu must precede the version selector");
 assert.deepEqual(cards.map(card=>card.match(/href="#([^"]+)"/)[1]), ["official", "releases", "spanish"]);
 assert.ok(cards[0].includes("Recommended for English players") && cards[0].includes("Official English v1.1"));
 assert.ok(cards[1].includes("Spanish FINAL v1.1") && cards[2].includes("FINAL v1.1 en español"));
 assert.ok(chooser.includes("official English translation") && chooser.includes("original Spanish release"));
-assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),sectionIds.slice(4));
+assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),sectionIds.filter(id=>!["choose-version", "official", "releases", "spanish"].includes(id)));
 assert.ok(html.includes("Original game by MrNightology: v1.1") && html.includes("My QoL patches: v1.04"));
 for (const id of ["official", "releases", "spanish"]) {
   const section = html.match(new RegExp('<section class="window" id="'+id+'">[\\s\\S]*?<\\/section>'))[0];

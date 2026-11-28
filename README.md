@@ -114,7 +114,7 @@ These are the gameplay options and conveniences I've added across all three edit
 
 I've also added a looping version of the Team Rocket motto theme to the title screen.
 
-I haven't finished a full playthrough yet, so there may still be bugs or translation mistakes I've missed. If you find anything, please use the [bug report form](#testing-and-bug-reports). Screenshots and a `.sav` file are especially helpful.
+If you find any bugs or translation mistakes, please use the [bug report form](#testing-and-bug-reports). Screenshots and a `.sav` file are especially helpful.
 
 ## Original Spanish Screenshots
 

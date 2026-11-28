@@ -28,21 +28,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .skip:focus { top: 12px; }
 
 /* Header */
-.masthead { padding: 27px 0 14px; text-align: center; }
-.fan-logo-link { display: block; width: min(100%, 370px); margin: 0 auto; }
+.masthead { padding: 18px 0 12px; text-align: center; }
+.fan-logo-link { display: block; width: min(100%, 290px); margin: 0 auto; }
 .rocket-hero { display: block; width: 100%; height: auto; object-fit: contain; }
 
 .game-title {
   border: 3px solid var(--white);
   background: var(--panel);
-  padding: 0 16px 20px;
+  padding: 0 16px 12px;
   box-shadow: inset 0 0 0 3px var(--black);
 }
 .title-strip {
   display: inline-block;
   max-width: calc(100% - 12px);
-  margin: -3px auto 18px;
-  padding: 10px 12px;
+  margin: -3px auto 9px;
+  padding: 7px 12px;
   background: var(--red);
   color: var(--white);
   font: 400 clamp(11px, 2.25vw, 15px)/1.45 var(--pixel-font);
@@ -50,12 +50,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 }
 .game-title h1 {
   margin: 0;
-  font: 400 clamp(17px, 3.5vw, 26px)/1.65 var(--pixel-font);
+  font: 400 clamp(17px, 3.5vw, 26px)/1.45 var(--pixel-font);
   text-transform: uppercase;
 }
 .game-title h1 span { color: #ff5366; }
 .game-title p {
-  margin: 11px 0 0;
+  margin: 6px 0 0;
   font: 600 18px/1.4 var(--body-font);
 }
 .version {
@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   justify-content: center;
   flex-wrap: wrap;
   gap: 1px 15px;
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
   font: 500 15px/1.3 var(--body-font);
 }
@@ -186,11 +186,11 @@ strong { color: var(--white); font-weight: 700; }
 .end-mark span { color: var(--red); font-size: 24px; }
 @media (max-width: 620px) {
   body { font-size: 17px; line-height: 1.55; }
-  .masthead { padding-top: 26px; }
-  .fan-logo-link { width: min(100%, 340px); }
+  .masthead { padding-top: 16px; }
+  .fan-logo-link { width: min(100%, 270px); }
   
-  .game-title { padding: 0 10px 17px; }
-  .title-strip { margin-bottom: 15px; padding: 8px 7px; font-size: clamp(10px, 2.6vw, 12px); }
+  .game-title { padding: 0 10px 12px; }
+  .title-strip { margin-bottom: 8px; padding: 6px 7px; font-size: clamp(10px, 2.6vw, 12px); }
   .game-title h1 { font-size: clamp(14px, 3.45vw, 18px); line-height: 1.7; }
   .game-title p { font-size: 17px; }
   .version { font-size: 14px; gap: 2px 11px; }
@@ -249,7 +249,7 @@ strong { color: var(--white); font-weight: 700; }
 body[data-downloads-suspended="true"] .patcher-controls { display: none; }
 
 /* Lead with the three editions, using the same dialogue-window styling. */
-.project-intro { max-width: 660px; margin: 14px auto 0; font-size: 17px; }
+.project-intro { max-width: 660px; margin: 10px auto 0; font-size: 17px; }
 .edition-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px; }
 .edition-choice { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 15px 13px; border: 2px solid #777; background: var(--black); }
 .edition-choice.recommended { border-color: var(--red); }

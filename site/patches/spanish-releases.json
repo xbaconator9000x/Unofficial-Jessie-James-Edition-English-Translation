@@ -6,9 +6,10 @@
     "16777216:0486144D": "Versión en español con mejoras QoL v1.02 (anterior)",
     "16777216:58F089B9": "Versión en español con mejoras QoL v1.02 (última)",
     "16777216:222A0072": "Versión en español con mejoras QoL v1.03",
-    "16777216:1C4A1771": "Versión en español con mejoras QoL v1.04"
+    "16777216:1C4A1771": "Versión en español con mejoras QoL v1.04 (compilación anterior)",
+    "16777216:2EB1C266": "Versión en español con mejoras QoL v1.04"
   },
-  "target": "16777216:1C4A1771",
+  "target": "16777216:2EB1C266",
   "patches": [
     {
       "path": "patches/jessie-james-spanish-qol-v1.0-7c042814.bps",
@@ -117,6 +118,24 @@
       "from": "16777216:222A0072",
       "to": "16777216:1C4A1771",
       "version": "1.04"
+    },
+    {
+      "path": "patches/jessie-james-spanish-qol-v1.04-2eb1c266.bps",
+      "crc": "9A39BAC9",
+      "bytes": 850989,
+      "sha256": "327d8dd4436814e532df426a00dbf756628b76ed8169385c4835fb0853b31d0e",
+      "from": "16777216:805E24CA",
+      "to": "16777216:2EB1C266",
+      "version": "1.04"
+    },
+    {
+      "path": "patches/jessie-james-spanish-qol-1c4a1771-to-v1.04-2eb1c266.bps",
+      "crc": "2FAC187C",
+      "bytes": 72,
+      "sha256": "ccc322c07dc9f8d48dedb272416b03f1a5210c1576d0eb617d0df45f1e3883e3",
+      "from": "16777216:1C4A1771",
+      "to": "16777216:2EB1C266",
+      "version": "1.04"
     }
   ],
   "romSha256": {
@@ -125,6 +144,7 @@
     "16777216:0486144D": "8239aa77d929c9cdd8bdba1fd935b38ad2b9f0745a9e64b9f9f54acd003b4120",
     "16777216:58F089B9": "2f40acbdcbb14ee85076163369fe7cc2cc0298459a1abb0475c27ef07c5ddb3f",
     "16777216:222A0072": "427624017e25879547db70dc276f87bea09685783cc0e92def44c29e7db66bbc",
-    "16777216:1C4A1771": "be900975c1d1224c10c7f5dd72f38170e37f7531b641fb36b0ec53494e7ec69c"
+    "16777216:1C4A1771": "be900975c1d1224c10c7f5dd72f38170e37f7531b641fb36b0ec53494e7ec69c",
+    "16777216:2EB1C266": "242ea0533d3671395f7171571db62f195e2fcabc421655b8084fd810a3c926a4"
   }
 }

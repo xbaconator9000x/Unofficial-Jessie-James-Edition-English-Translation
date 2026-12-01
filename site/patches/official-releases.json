@@ -2,9 +2,10 @@
   "latest": "1.04",
   "versions": {
     "16777216:9ED6BE84": "Official English v1.1 by RasenVolt",
-    "16777216:EF0BB0A2": "Official English v1.1 with QoL v1.04"
+    "16777216:EF0BB0A2": "Official English v1.1 with QoL v1.04 (previous build)",
+    "16777216:872A3AAE": "Official English v1.1 with QoL v1.04"
   },
-  "target": "16777216:EF0BB0A2",
+  "target": "16777216:872A3AAE",
   "patches": [
     {
       "path": "patches/jessie-james-official-english-qol-v1.04-ef0bb0a2.bps",
@@ -14,10 +15,86 @@
       "from": "16777216:9ED6BE84",
       "to": "16777216:EF0BB0A2",
       "version": "1.04"
+    },
+    {
+      "path": "patches/jessie-james-official-english-qol-v1.04-872a3aae.bps",
+      "crc": "E7876D98",
+      "bytes": 746574,
+      "sha256": "f15802fca12445e111e14def4bdf12c84bc7acf48f0453cbce82fac6d327612f",
+      "from": "16777216:9ED6BE84",
+      "to": "16777216:872A3AAE",
+      "version": "1.04"
+    },
+    {
+      "path": "patches/jessie-james-official-english-qol-ef0bb0a2-to-v1.04-872a3aae.bps",
+      "crc": "68451EB0",
+      "bytes": 8219,
+      "sha256": "a9821dc0fbd0eed4d29b38af1463ce0a024be2b09b0d1a93a8d9917acd342e80",
+      "from": "16777216:EF0BB0A2",
+      "to": "16777216:872A3AAE",
+      "version": "1.04"
     }
   ],
   "romSha256": {
     "16777216:9ED6BE84": "18c90d88e15541746005d8ed132af251bc885c2975806e6b20ca77b32303ea3c",
-    "16777216:EF0BB0A2": "5a2c1063e4403d079a0afba86f8baea6e0072561a86ed8ca42b927fb1f0bbccb"
-  }
+    "16777216:EF0BB0A2": "5a2c1063e4403d079a0afba86f8baea6e0072561a86ed8ca42b927fb1f0bbccb",
+    "16777216:872A3AAE": "4d4925c105f1a2ef260e1addc1b88b24a82f7515f464bd0c0da2dfac8b2d5e90"
+  },
+  "changelog": [
+    {
+      "version": "1.04",
+      "date": "28 November 2026",
+      "changes": [
+        "Support for the official English translation by RasenVolt. All previous QoL features and applicable bug fixes are included; the official translation and original splash screen are retained, with the Team Rocket theme music.",
+        "Additional bug fixes, trainer AI enhancements and trainer class reclassifications.",
+        "Spanish QoL:",
+        "-- Restored official Spanish localisation for previously English text, including moves, abilities, Pok\u00e9dex entries and battle messages. MrNightology\u2019s original Spanish text remains unchanged.",
+        "-- Repaired UI graphics to use official Spanish localisation.",
+        "Previous QoL features and applicable bug fixes included in both editions."
+      ]
+    },
+    {
+      "version": "1.03",
+      "date": "22 November 2026",
+      "changes": [
+        "Expanded bag item storage",
+        "Added Power items for EV training (Power Anklet, Band, Belt, Bracer, Lens, and Weight)",
+        "Fixed EV/IV reader glitch",
+        "Repaired movement pointer/dialogue overlap which would cause CTD."
+      ]
+    },
+    {
+      "version": "1.02",
+      "date": "21 November 2026",
+      "changes": [
+        "Fixed pick-up table bug",
+        "Updated move description text wrapping",
+        "Added Oak battle to boss pool for improved combat AI in HARD mode.",
+        "Prices tweaked for Modern mode reuseable TMs",
+        "Prices tweaked for vitamins",
+        "MAJOR QOL additions:",
+        "-- Nature mints",
+        "-- Bottle caps and Golden bottle caps",
+        "-- Restored function to EV berries",
+        "-- IV and EV readers (Rocket HQ Scientists)",
+        "-- Expanded price list to five-digits"
+      ]
+    },
+    {
+      "version": "1.01",
+      "date": "20 November 2026",
+      "changes": [
+        "Fixed graphical issue during blast-off sequence",
+        "Corrected byte allocation overlap for EXP. ALL and Hard mode",
+        "Corrected game-breaking freeze in Oak's lab."
+      ]
+    },
+    {
+      "version": "1.0",
+      "date": "17 November 2026",
+      "changes": [
+        "Classic and Modern battle options, nature colours, move details and effectiveness indicators, and title music."
+      ]
+    }
+  ]
 }

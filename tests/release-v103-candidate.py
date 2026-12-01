@@ -8,10 +8,6 @@ sys.path.insert(0, str(root))
 from assemble_release import compose
 
 entries = (
-    ("english", "jessie-james-english-v1.02-d2866130.bps", "english-v103-v102-to-v103.xz.b64",
-     "d392189296b484987a4e41d170579014f7af08a8dcd1aac57f9c0ffc34b47567",
-     "cc00bda16123da85cac8a19a2df52037d767a0eb91839f9e5efbee5f9958f089",
-     9159, 0xD2866130, 0x6E1E5095, 0xBE1FC6CD),
     ("spanish", "jessie-james-spanish-qol-v1.02-58f089b9.bps", "spanish-v103-v102-to-v103.xz.b64",
      "b5b2bed3270712239ae5d54ad8b7e429c83675304061ad3bc353a9d69f537098",
      "c8a5338246745573bb8711c134964f621165be33c4994c44ee2393b9f98a975a",

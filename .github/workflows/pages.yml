@@ -63,7 +63,7 @@ jobs:
           html = (root/'index.html').read_text()
           css = (root/'styles.css').read_text()
           script = (root/'player.js').read_text()
-          assert 'Spanish Screenshots' in html and 'English Screenshots' in html
+          assert 'Spanish Screenshots' in html and 'QoL Screenshots' in html
           assert 'fonts.googleapis.com' in html
           assert 'Pixelify Sans' in css and 'Silkscreen' in css
           assert 'music-status' not in html
@@ -85,12 +85,10 @@ jobs:
           import hashlib, json, struct, zlib
           from pathlib import Path
           site = Path('site')
-          english = json.loads((site/'patches/releases.json').read_text())
           spanish = json.loads((site/'patches/spanish-releases.json').read_text())
-          assert set(english['versions']) & set(spanish['versions']) == {'16777216:805E24CA'}
           official = json.loads((site/'patches/official-releases.json').read_text())
-          assert not set(official['versions']) & (set(english['versions']) | set(spanish['versions']))
-          for m in (english, spanish, official):
+          assert not set(official['versions']) & set(spanish['versions'])
+          for m in (spanish, official):
               assert m['target'] in m['versions']
               for key in m['versions']:
                   assert key in m['romSha256'] and len(m['romSha256'][key]) == 64
@@ -117,27 +115,12 @@ jobs:
                   assert pc in (0, calculated), 'BPS stored checksum is neither current nor legacy zero'
                   print('VERIFIED:', edge['path'])
           # Verify the published English gallery assets.
-          asset = (site/'english-featured-gameplay.gif').read_bytes()
-          assert len(asset) == 2084378 and hashlib.sha256(asset).hexdigest() == 'a1529536cf7d5331fa6822423ede6ea5750031e69d35158384bc23ab570d6d30'
-          print('VERIFIED: english-featured-gameplay.gif')
-          asset = (site/'english-dialogue.gif').read_bytes()
-          assert len(asset) == 414657 and hashlib.sha256(asset).hexdigest() == '01c857e7bc7063fd63f763d24809f19cc8f91294d12063317a20822eadba309a'
-          print('VERIFIED: english-dialogue.gif')
-          asset = (site/'english-rocket-base.gif').read_bytes()
-          assert len(asset) == 785968 and hashlib.sha256(asset).hexdigest() == 'dcb6dbe03c2b22e2c4209babac93b95c7c20ea1f6501790a55db9289f517260a'
-          print('VERIFIED: english-rocket-base.gif')
           asset = (site/'english-exp-all.png').read_bytes()
           assert len(asset) == 271680 and hashlib.sha256(asset).hexdigest() == '6d7c2424603dc9ef3661b4e5ea968b08fe3a42a32eaa2e7f9a430eaf1f17d38b'
           print('VERIFIED: english-exp-all.png')
-          asset = (site/'english-train-dialogue.gif').read_bytes()
-          assert len(asset) == 899001 and hashlib.sha256(asset).hexdigest() == 'bafcc6a786bff94913b6c01947d9c566b6989bab273a00c061bebc6e4d1e94d5'
-          print('VERIFIED: english-train-dialogue.gif')
           asset = (site/'english-battle-qol.gif').read_bytes()
           assert len(asset) == 48362 and hashlib.sha256(asset).hexdigest() == '4e43ccec4eed9964ed9cd0a757c78f1e7dddd8379c9f46024aecd08b5cb1a0ab'
           print('VERIFIED: english-battle-qol.gif')
-          asset = (site/'english-team-rocket-motto.gif').read_bytes()
-          assert len(asset) == 2429948 and hashlib.sha256(asset).hexdigest() == '8454a1cbdebd8b64dd2d080c141fdd48a3d7be9425affa3c688b4a587a45382b'
-          print('VERIFIED: english-team-rocket-motto.gif')
           asset = (site/'english-hard-mode.gif').read_bytes()
           assert len(asset) == 82769 and hashlib.sha256(asset).hexdigest() == '1cadfa82a452b9ccda0913dcc8fb45ccf6440caed771d085bdb3a4e88604971f'
           print('VERIFIED: english-hard-mode.gif')
@@ -147,23 +130,11 @@ jobs:
           asset = (site/'english-battle-mode.gif').read_bytes()
           assert len(asset) == 15357 and hashlib.sha256(asset).hexdigest() == '4979547e4b0352fc3f6efaadfaabb68b6e3e30de5f176632ba18a8f2b529fe95'
           print('VERIFIED: english-battle-mode.gif')
-          asset = (site/'pokerail-english-map.jpg').read_bytes()
-          assert len(asset) == 128811 and hashlib.sha256(asset).hexdigest() == '266f1ec49ce6cab0ceba8d095d20e6511e3672b2f50ef3f7bf4ed5b9842dc307'
-          print('VERIFIED: pokerail-english-map.jpg')
           asset = (site/'english-battle-qol-2.gif').read_bytes()
           assert len(asset) == 59442 and hashlib.sha256(asset).hexdigest() == '585ec554660007a01b40fe1c43496a2375ccb7c8a8be75b5bb93a562297df5cd'
           print('VERIFIED: english-battle-qol-2.gif')
-          # Stable legacy URL always serves the verified current complete English BPS.
+          # Stable Spanish legacy URL serves the current complete BPS.
           from shutil import copyfile
-          current = next(e for e in english['patches'] if e['from'] == '16777216:805E24CA' and e['to'] == english['target'])
-          canonical = site / 'patches/jessie-james-english-v1.0.bps'
-          if site / current['path'] != canonical:
-              copyfile(site / current['path'], canonical)
-          assert hashlib.sha256(canonical.read_bytes()).hexdigest() == current['sha256']
-          canonical_current = site / ('patches/jessie-james-english-v' + english['latest'] + '.bps')
-          if site / current['path'] != canonical_current:
-              copyfile(site / current['path'], canonical_current)
-          assert hashlib.sha256(canonical_current.read_bytes()).hexdigest() == current['sha256']
           current_es = next(e for e in spanish['patches'] if e['from'] == '16777216:805E24CA' and e['to'] == spanish['target'])
           canonical_es = site / 'patches/jessie-james-spanish-qol-v1.0.bps'
           if site / current_es['path'] != canonical_es:
@@ -197,15 +168,12 @@ jobs:
           assert 'data-downloads-suspended="false"' in html
           assert 'class="suspension-notice"' not in html
           manifests = [json.loads((site / "patches" / name).read_text()) for name in
-              ("releases.json", "spanish-releases.json", "official-releases.json")]
+              ("spanish-releases.json", "official-releases.json")]
           # Retain only verified manifest files and the existing verified aliases.
           required = {Path(e["path"]).name: e["sha256"] for m in manifests for e in m["patches"]}
-          english, spanish, official = manifests
-          en = next(e for e in english["patches"] if e["from"] == "16777216:805E24CA" and e["to"] == english["target"])
+          spanish, official = manifests
           es = next(e for e in spanish["patches"] if e["from"] == "16777216:805E24CA" and e["to"] == spanish["target"])
           aliases = {
-              "jessie-james-english-v1.0.bps": en["sha256"],
-              "jessie-james-english-v" + english["latest"] + ".bps": en["sha256"],
               "jessie-james-spanish-qol-v1.0.bps": es["sha256"],
           }
           published = {**required, **aliases}
@@ -219,6 +187,8 @@ jobs:
           for name, sha in required.items():
               assert hashlib.sha256((site / "launcher-patches" / name).read_bytes()).hexdigest() == sha
           assert 'data-downloads-suspended="false"' in (site / "launcher.html").read_text()
+          assert not list(site.rglob("jessie-james-english-*.bps"))
+          assert not (site / "patches" / "releases.json").exists()
           assert not list(site.rglob("*.gba")) and not list(site.rglob("*.sav"))
           print(f"Published {len(published)} verified public BPS files and {len(required)} legacy launcher BPS files")
           PY

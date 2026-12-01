@@ -25,8 +25,8 @@ secondary = main.replace(
 assert 'data-downloads-suspended="true"' not in secondary
 assert 'class="suspension-notice"' not in secondary
 assert 'data-patch-base="launcher-patches/"' in secondary
-assert secondary.count('class="patcher-controls"') == 3
-assert all(f'id="{prefix}patch-run"' in secondary for prefix in ('', 'es-', 'official-'))
+assert secondary.count('class="patcher-controls"') == 2
+assert all(f'id="{prefix}patch-run"' in secondary for prefix in ('es-', 'official-'))
 assert '<a href="launcher.html">@xbaconator9000x</a>' in secondary
 
 # The same HTML, CSS and JavaScript are used for both launchers.
@@ -36,7 +36,7 @@ assert '<a href="launcher.html">@xbaconator9000x</a>' in secondary
 mirror = SITE / "launcher-patches"
 mirror.mkdir(exist_ok=True)
 required = set()
-for manifest_name in ("releases.json", "spanish-releases.json", "official-releases.json"):
+for manifest_name in ("spanish-releases.json", "official-releases.json"):
     manifest = json.loads((SITE / "patches" / manifest_name).read_text(encoding="utf-8"))
     for edge in manifest["patches"]:
         source = SITE / edge["path"]
@@ -58,7 +58,7 @@ for manifest_name in ("releases.json", "spanish-releases.json", "official-releas
 for extra in mirror.iterdir():
     if extra.name not in required:
         raise ValueError("Unexpected secondary download file: " + str(extra))
-assert len(required) >= 19
+assert len(required) >= 2
 for module in ("patcher.mjs", "spanish-patcher.mjs"):
     script = (SITE / module).read_text(encoding="utf-8")
     assert "hostedPath" in script and "dataset.patchBase" in script

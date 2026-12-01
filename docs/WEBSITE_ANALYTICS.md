@@ -3,7 +3,7 @@
 The GitHub Pages launcher uses two independent, cookie-free counters:
 
 - **Cloudflare Web Analytics:** pageviews, approximate visits and referrers. Site identifier: `xbaconator9000x.github.io`.
-- **GoatCounter:** ordinary pageviews, plus four events: `english-rom-download-started`, `spanish-rom-download-started`, `english-bps-download-started`, and `spanish-bps-download-started`. Dashboard: https://xbaconator9000x.goatcounter.com/.
+- **GoatCounter:** ordinary pageviews, plus four events: `official-english-qol-rom-download-started`, `spanish-rom-download-started`, `official-english-qol-bps-download-started`, and `spanish-bps-download-started`. Dashboard: https://xbaconator9000x.goatcounter.com/.
 
 These are *download starts*, not completed downloads. Browsers do not report whether a visitor kept the resulting file or loaded it successfully. The two services may show different visit totals, and blockers may suppress events. No historical visits can be reconstructed.
 

@@ -109,14 +109,6 @@ def check_edge(data, edge):
 
 def main():
     builds = (
-        ("English", "releases.json",
-         "jessie-james-english-v1.01-a3e3cc2f.bps",
-         "jessie-james-english-v1.01-a3e3cc2f-to-v1.02-cadc8480.bps",
-         "jessie-james-english-v1.02-cadc8480.bps",
-         "english-v102-earlier-to-latest.xz.b64",
-         "jessie-james-english-v1.02-cadc8480-to-d2866130.bps",
-         "jessie-james-english-v1.02-d2866130.bps",
-         "35c3129e04f2986debac738f0fff4a2d12387cbaaf15604251f7734e3b013f67"),
         ("Spanish", "spanish-releases.json",
          "jessie-james-spanish-qol-v1.0-7c042814.bps",
          "jessie-james-spanish-qol-v1.0-7c042814-to-v1.02-0486144d.bps",
@@ -127,10 +119,6 @@ def main():
          "971cc28b61a3da7039c61d002bb2567f9c6c7f2c61475e7d001fbb81dc54bae0"),
     )
     v103 = {
-        "English": ("english-v103-v102-to-v103.xz.b64",
-            "jessie-james-english-v1.02-d2866130-to-v1.03-6e1e5095.bps",
-            "jessie-james-english-v1.03-6e1e5095.bps",
-            "d392189296b484987a4e41d170579014f7af08a8dcd1aac57f9c0ffc34b47567"),
         "Spanish": ("spanish-v103-v102-to-v103.xz.b64",
             "jessie-james-spanish-qol-v1.02-58f089b9-to-v1.03-222a0072.bps",
             "jessie-james-spanish-qol-v1.03-222a0072.bps",
@@ -165,36 +153,11 @@ def main():
         (ROOT / full_name).write_bytes(full)
         print("VERIFIED:", edition, "v1.03 full BPS and v1.02-to-v1.03 upgrade")
 
-        if edition == "English":
-            # The 51-byte BPS is source-locked to English v1.03 (6E1E5095).
-            # Build a full original-Spanish-to-v1.03.2 patch without distributing
-            # any ROM bytes. The two intentional pointer fixes were privately
-            # applied to the user's original and verified against CRC 5DAE93EA.
-            hotfix = bytes.fromhex((ROOT / "english-v1032-crash-sweep.hex").read_text().strip())
-            if len(hotfix) != 51 or hashlib.sha256(hotfix).hexdigest() != "b02a561b4ab5d16eda1ba3187e1c479368738cb70bd615fffd75d5a80335e42c":
-                raise ValueError("Unexpected v1.03.2 source-locked hotfix")
-            incremental = "jessie-james-english-v1.03-6e1e5095-to-v1.03.2-5dae93ea.bps"
-            check_edge(hotfix, edges[incremental])
-            (ROOT / incremental).write_bytes(hotfix)
-            final_name = "jessie-james-english-v1.03.2-5dae93ea.bps"
-            final_bytes = compose(ROOT / full_name, ROOT / incremental)
-            # The complete BPS is reproducibly assembled during deployment.
-            # Derive its transport metadata from this checked composition;
-            # source/target CRC and all input patch SHA-256 values are locked.
-            final_edge = edges[final_name]
-            final_edge["bytes"] = len(final_bytes)
-            final_edge["sha256"] = hashlib.sha256(final_bytes).hexdigest()
-            final_edge["crc"] = f"{zlib.crc32(final_bytes[:-4]):08X}"
-            check_edge(final_bytes, final_edge)
-            (ROOT / final_name).write_bytes(final_bytes)
-            (ROOT / manifest_file).write_text(json.dumps(manifest, indent=2) + "\n")
-            print("VERIFIED: English v1.03.2, CRC32 5DAE93EA, full BPS", len(final_bytes), final_edge["sha256"])
-
 
 def stage_v104():
-    # Repository downloads are authoritative. Stage verified copies for the
-    # enabled secondary launcher; the primary deployment strips patch files.
-    for name in ("releases.json", "spanish-releases.json", "official-releases.json"):
+    # Repository downloads are authoritative. Stage verified copies for both
+    # launchers.
+    for name in ("spanish-releases.json", "official-releases.json"):
         manifest = json.loads((ROOT / name).read_text())
         for edge in manifest["patches"]:
             if edge["version"] != "1.04":

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition v1.1 in Spanish and official English.">
+  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition v1.1 in Spanish and official English, including the English v1.2 save fix.">
   <title>Team Rocket: Jessie & James Edition | QoL enhancements</title>
   <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/7/71/Team_Rocket_Logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,7 @@
   <script src="player.js?v=4" defer></script>
   <script type="module" src="patcher.mjs?v=104qol"></script>
   <script type="module" src="spanish-patcher.mjs?v=104qol"></script>
+  <script type="module" src="english-v12-patcher.mjs?v=1"></script>
 </head>
 <body data-downloads-suspended="false">
   <a class="skip" href="#content">Skip to content</a>
@@ -59,13 +60,14 @@
       <section class="window" id="choose-version" aria-labelledby="choose-title">
         <h2 id="choose-title">Choose your version</h2>
         <div class="window-body">
-          <p>Both v1.04 patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes.</p>
+          <p>The v1.04 QoL patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes.</p>
           <div class="edition-choices">
             <article class="edition-choice">
               <h3>Official English + QoL</h3>
               <p>RasenVolt's official translation with my QoL additions. Faithful to MrNightology's original dialogue.</p>
-              <p class="small choice-base"><strong>Requires:</strong> Official English v1.1 or an earlier official English QoL build.</p>
-              <a class="menu-button" href="#official" aria-label="Get the Official English + QoL patch">Get patch</a>
+              <p class="small choice-base"><strong>Requires:</strong> Official English v1.1, a supported older v1.1 QoL build, or unpatched official English v1.2.</p>
+              <a class="menu-button" href="#official" aria-label="Get the Official English v1.1 QoL patch">English v1.1</a>
+              <a class="menu-button" href="#english-v12">English v1.2</a>
             </article>
             <article class="edition-choice" lang="es">
               <h3>Español + QoL</h3>
@@ -198,9 +200,10 @@
       </section>
 
       <section class="window" id="official">
-        <h2>Official English + QoL</h2>
+        <h2>Official English v1.1 + QoL</h2>
         <div class="window-body">
           <p><strong>Latest QoL patch for official English: v<span id="official-latest-version">1.04</span></strong></p>
+          <p>On English v1.2? <a href="#english-v12">Use the separate v1.2 patcher</a>.</p>
           <p class="small" id="official-hosted-patch-status" role="status">Checking hosted patch availability…</p>
           <p>The <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official English v1.1 translation</a> by <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> is the English base for this patch. My QoL patch adds gameplay improvements, trainer AI enhancements and applicable bug fixes while keeping RasenVolt's dialogue, translation scripting and splash screen. The Team Rocket theme music is included.</p>
           <p class="small">Get the official English v1.1 ROM from the link above first (CRC32 9ED6BE84), or select an earlier supported official English QoL ROM. Your ROM stays on your device. Nothing is uploaded to a server. Keep a backup of your original ROM and save before updating.</p>
@@ -217,6 +220,35 @@
           <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
           </div>
           <p class="small back-to-versions"><a href="#choose-version">Choose another version</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="english-v12">
+        <h2>Official English v1.2: save fix and QoL</h2>
+        <div class="window-body">
+          <p>Unpatched official English v1.2 writes junk instead of saving your game. Choose <strong>Save fix only</strong> to keep the original gameplay, or <strong>QoL v1.04 + save fix</strong> for both. Apply one option to the unpatched official English v1.2 ROM (CRC32 <code>89DA40B6</code>). Don't apply both.</p>
+          <p class="small">The patcher runs on your device. No ROM or save is uploaded. Keep backups of both.</p>
+          <div class="patcher-controls">
+            <label for="en12-rom"><strong>1. Choose official English v1.2 ROM (.gba)</strong></label>
+            <input class="patch-input" id="en12-rom" type="file" accept=".gba,application/octet-stream" disabled>
+            <label for="en12-mode"><strong>2. Choose your patch</strong></label>
+            <select class="patch-input" id="en12-mode" disabled>
+              <option value="save">Save fix only</option>
+              <option value="qol">QoL v1.04 + save fix</option>
+            </select>
+            <p><button class="menu-button" id="en12-run" type="button" disabled>3. Patch &amp; download ROM</button></p>
+            <p id="en12-status" role="status" aria-live="polite">Choose the unpatched official English v1.2 ROM.</p>
+            <p><a id="en12-download-save" href="patches/Jessie_James_English_v1.2_save_fix.bps" download>Download save fix BPS</a> ·
+              <a id="en12-download-qol" href="patches/Jessie_James_English_QoL_v1.04_on_v1.2_save_fix.bps" download>Download QoL + save fix BPS</a></p>
+            <p><a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.04-english-v1.2-save-fix">Save converter download and full release notes</a></p>
+            <noscript>Enable JavaScript to patch in your browser, or download the BPS files above.</noscript>
+          </div>
+          <details>
+            <summary>Can I bring my old save across?</summary>
+            <p>The separate Python converter copies v1.1 saves and moves the extended story flags to the v1.2 layout. It won't overwrite your original. It can't recover junk saves from unpatched v1.2 or restore progression flags already overwritten in v1.1. It prints a note when it has to guess how to split shared flag and variable data.</p>
+            <p>Fixed v1.2 saves only work on the fixed v1.2 builds. I've tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.</p>
+          </details>
+          <p class="small back-to-versions"><a href="#choose-version">Choose another version</a>. English v1.1 and Spanish patches are unchanged.</p>
         </div>
       </section>
 

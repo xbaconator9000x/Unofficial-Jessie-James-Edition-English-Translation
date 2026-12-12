@@ -28,7 +28,7 @@
 
 **v1.04 -- 28 November 2026**
 
-There are two separate QoL patches. Choose the one that matches the ROM you want to play.
+Choose the patch that matches your ROM. The English v1.1 and Spanish v1.04 downloads are unchanged.
 
 | Edition | Required base ROM | BPS patch | Browser patcher |
 | --- | --- | --- | --- |
@@ -40,6 +40,12 @@ The full BPS patches are for the original ROMs listed above. If you're updating 
 The official English QoL patch retains RasenVolt's dialogue, original translation scripting and splash screen, with my QoL features, applicable fixes and Team Rocket theme music added. You'll need to get the [official English release](https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&s=19) first.
 
 The output CRC32 values are `872A3AAE` (official English QoL) and `2EB1C266` (Spanish QoL). The browser patchers verify compatibility and apply the patch locally on your device. Keep backups of your original ROM and save. No pre-patched ROMs are distributed here.
+
+### Official English v1.2 save fix
+
+The official English v1.2 ROM can't save properly without a fix. In the [v1.2 browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#english-v12), choose **Save fix only** or **QoL v1.04 + save fix**. Both start from the unpatched official English v1.2 ROM (CRC32 `89DA40B6`). Apply one, not both.
+
+Get the standalone BPS files and optional v1.1 save converter from the [v1.2 release](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.04-english-v1.2-save-fix). The converter cannot restore flags already lost to the v1.1 progression bug or recover junk saves made on unpatched v1.2. I tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.
 
 ## Prefer to play español?
 

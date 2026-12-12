@@ -21,7 +21,7 @@ assert.equal(findRoute(es.patches,"16777216:1C4A1771",es.target).length,1);
 for(const crc of ["7C042814","0486144D","58F089B9","222A0072"]) assert.equal(findRoute(es.patches,"16777216:"+crc,es.target).length,2);
 const html=read("index.html"), nav=html.match(/<nav class="main-menu"[\s\S]*?<\/nav>/)[0];
 const sectionIds=[...html.matchAll(/<section class="window" id="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(sectionIds,["choose-version","story","translation","screenshots","qol-screenshots","fanart","official","spanish","report","changelog"]);
+assert.deepEqual(sectionIds,["choose-version","story","translation","screenshots","qol-screenshots","fanart","official","english-v12","spanish","report","changelog"]);
 const chooser=html.match(/<section class="window" id="choose-version"[\s\S]*?<\/section>/)[0];
 const cards=[...chooser.matchAll(/<article class="edition-choice[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(x=>x[1]);
 assert.equal(cards.length,2);
@@ -31,7 +31,7 @@ assert.ok(cards[0].includes("Official English v1.1")&&cards[1].includes("FINAL v
 assert.ok(chooser.includes("official English translation")&&chooser.includes("original Spanish release"));
 assert.ok([...nav.matchAll(/href="#([^"]+)"/g)].every(x=>sectionIds.includes(x[1])));
 assert.ok(html.includes("Original game by MrNightology: v1.1")&&html.includes("My QoL patches: v1.04"));
-for (const id of ["official","spanish"]) {
+for (const id of ["official","english-v12","spanish"]) {
   const section=html.match(new RegExp('<section class="window" id="'+id+'">[\\s\\S]*?<\\/section>'))[0];
   assert.ok(section.includes('href="#choose-version"'));
 }

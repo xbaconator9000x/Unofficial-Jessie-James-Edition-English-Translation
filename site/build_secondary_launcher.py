@@ -25,7 +25,7 @@ secondary = main.replace(
 assert 'data-downloads-suspended="true"' not in secondary
 assert 'class="suspension-notice"' not in secondary
 assert 'data-patch-base="launcher-patches/"' in secondary
-assert secondary.count('class="patcher-controls"') == 3 and 'id="en12-run"' in secondary
+assert secondary.count('class="patcher-controls"') == 2 and 'id="english-v12"' in secondary
 assert all(f'id="{prefix}patch-run"' in secondary for prefix in ('es-', 'official-'))
 assert '<a href="launcher.html">@xbaconator9000x</a>' in secondary
 
@@ -63,6 +63,7 @@ for module in ("patcher.mjs", "spanish-patcher.mjs"):
     script = (SITE / module).read_text(encoding="utf-8")
     assert "hostedPath" in script and "dataset.patchBase" in script
     assert "fetch(hostedPath(edge.path)" in script
-    assert "fetch(hostedPath(full.path)" in script
+    if module == "spanish-patcher.mjs":
+        assert "fetch(hostedPath(full.path)" in script
 
 print(f"PASS: linked secondary launcher with {len(required)} SHA-verified BPS patches; both public and legacy launchers enabled")

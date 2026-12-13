@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition v1.1 in Spanish and official English, including the English v1.2 save fix.">
+  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition in Spanish and official English, including the v1.2 save fixes.">
   <title>Team Rocket: Jessie & James Edition | QoL enhancements</title>
   <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/7/71/Team_Rocket_Logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="styles.css?v=14">
   <script src="player.js?v=4" defer></script>
   <script type="module" src="patcher.mjs?v=english-auto-1"></script>
-  <script type="module" src="spanish-patcher.mjs?v=104qol"></script>
+  <script type="module" src="spanish-patcher.mjs?v=12save"></script>
 </head>
 <body data-downloads-suspended="false">
   <a class="skip" href="#content">Skip to content</a>
@@ -70,7 +70,7 @@
             <article class="edition-choice" lang="es">
               <h3>Español + QoL</h3>
               <p>Los diálogos originales en español, con mis mejoras de calidad de vida y correcciones de localización.</p>
-              <p class="small choice-base"><strong>Requiere:</strong> FINAL v1.1 en español o una versión anterior del parche español QoL.</p>
+              <p class="small choice-base"><strong>Requiere:</strong> FINAL v1.1 en español, una versión anterior compatible del parche QoL o la v1.2 original en español.</p>
               <a class="menu-button" href="#spanish" aria-label="Obtener el parche Español + QoL">Obtener parche</a>
             </article>
           </div>
@@ -239,20 +239,30 @@
         <div class="window-body" lang="es">
           <p><strong>Parche de mejoras para la versión en español: v<span id="es-latest-version">1.04</span></strong></p>
           <p class="small" id="es-hosted-patch-status" role="status">Comprobando la disponibilidad del parche…</p>
-          <p>Selecciona la <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español</a> o una versión anterior del parche español QoL. El parcheador actualizará a v1.04. No utilices FireRed sin modificar ni una versión inglesa.</p>
+          <p>Selecciona la <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español</a>, una versión anterior compatible del parche QoL o la v1.2 original en español. El parcheador detecta la versión. No utilices FireRed sin modificar ni una versión inglesa.</p>
           <p class="small">La ROM no sale de tu dispositivo. Guarda una copia de la ROM original y de tu partida antes de aplicar el parche.</p>
           <div class="patcher-controls">
           <label for="es-rom-file"><strong>1. Selecciona tu ROM (.gba)</strong></label>
           <input class="patch-input" id="es-rom-file" type="file" accept=".gba,application/octet-stream">
           <p id="es-rom-info" class="small">Selecciona una ROM para comprobar su compatibilidad.</p>
+          <div id="es-mode-options" hidden>
+            <label for="es-mode"><strong>Elige qué quieres instalar en la v1.2</strong></label>
+            <select id="es-mode" disabled>
+              <option value="qol">QoL + corrección del guardado</option>
+              <option value="save">Solo la corrección del guardado</option>
+            </select>
+          </div>
           <details><summary>Opcional -- utilizar un parche que ya has descargado</summary><label for="es-patch-file">Selecciona el parche BPS de la versión española</label><input class="patch-input" id="es-patch-file" type="file" accept=".bps,application/octet-stream"><p class="small">Solo para una actualización de un paso. Si no seleccionas ningún archivo, el parcheador utilizará el parche de esta web.</p></details>
           <p><button class="menu-button" id="es-patch-run" type="button" disabled>2. Aplicar parche y descargar ROM</button> <button class="menu-button" id="es-patch-download" type="button" disabled>Descargar parche BPS</button></p>
           <p id="es-patch-status" role="status" aria-live="polite"></p>
           <pre id="es-patch-log" class="patch-log" aria-label="Informe de diagnóstico" tabindex="0"></pre>
           <p><button class="menu-button" id="es-copy-report" type="button">Descargar informe de diagnóstico</button></p>
           <p class="small">Si encuentras algún problema, puedes adjuntar el informe al <a href="https://tally.so/r/M1N2oE">formulario privado de errores</a>. No envíes archivos ROM. No distribuyo ROMs ya parcheadas.</p>
+          <p class="small"><a href="patches/Jessie_James_Spanish_v1.2_save_fix.bps" download>Descargar solo la corrección del guardado (BPS)</a> · <a href="patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps" download>Descargar QoL con la corrección (BPS)</a></p>
           <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
           </div>
+          <p>La v1.2 original en español no guarda bien la partida: escribe datos que el juego no puede cargar. El parche QoL para la v1.2 ya incluye la corrección. Aplica solo uno de los dos parches, siempre sobre la v1.2 original en español.</p>
+          <p class="small">El parche no recupera partidas que no se guardaron bien. Haz una copia de tu partida antes de cambiar de versión. El conversor de partidas en inglés no es para la versión en español.</p>
           <p>Este parche mantiene los diálogos originales de MrNightology en español y añade mis mejoras de calidad de vida y correcciones de errores. No es una nueva traducción.</p>
           <p><strong>Modo difícil opcional</strong> -- He escrito scripts propios para mejorar la IA de los entrenadores, he ampliado sus equipos y he dado más variedad a sus movimientos, sin subir los niveles ni imponer restricciones al jugador.</p>
           <p><strong>Otras mejoras incluidas</strong> -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.</p>

@@ -1,0 +1,27 @@
+{
+  "base": "16777216:836E76CA",
+  "patches": [
+    {
+      "id": "save",
+      "path": "patches/Jessie_James_Spanish_v1.2_save_fix.bps",
+      "from": "16777216:836E76CA",
+      "to": "16777216:8EC990ED",
+      "bytes": 53,
+      "crc": "BE9AFDDF",
+      "sha256": "8870f9755df293af7402835d776cdf1c9e578a0893eb0fa7674747759d750bc4",
+      "output": "Jessie_James_Spanish_v1.2_save_fix.gba",
+      "version": "1.2"
+    },
+    {
+      "id": "qol",
+      "path": "patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps",
+      "from": "16777216:836E76CA",
+      "to": "16777216:4CF2873A",
+      "bytes": 426122,
+      "crc": "65DFE085",
+      "sha256": "49d32948cf322f5d93bccd1eb6d30bafcada92cc5a7689ad99bafd6086183ad4",
+      "output": "Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.gba",
+      "version": "1.2"
+    }
+  ]
+}

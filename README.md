@@ -28,7 +28,7 @@
 
 **v1.04 -- 28 November 2026**
 
-Pick your ROM in the browser patcher and it detects the English version automatically. The English v1.1 and Spanish v1.04 downloads are unchanged.
+Pick your ROM in the browser patcher and it detects the English version automatically. The v1.1 downloads are unchanged. Spanish v1.2 also needs a save fix, which is available on its own or with QoL.
 
 | Edition | Required base ROM | BPS patch | Browser patcher |
 | --- | --- | --- | --- |
@@ -60,6 +60,15 @@ Novedades de v1.04: correcciones de errores, mejoras de IA y clases de entrenado
 [Ver las mejoras de la versión en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish).
 
 Utiliza la ROM original FINAL v1.1 en español (CRC32 `805E24CA`), la versión española QoL v1.0 (`7C042814`), cualquiera de las versiones QoL v1.02 (`0486144D` o `58F089B9`), la versión QoL v1.03 (`222A0072`) o la compilación anterior de QoL v1.04 (`1C4A1771`). El resultado QoL v1.04 permanece en español (CRC32 `2EB1C266`). El parche es independiente de la traducción inglesa. No envíes ROMs ni archivos de guardado.
+
+### Corrección del guardado para la v1.2 en español
+
+La v1.2 original en español tampoco guarda bien la partida. He añadido un parche que lo corrige y una versión del parche QoL que ya incluye esa corrección.
+
+- [Solo la corrección del guardado](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/patches/Jessie_James_Spanish_v1.2_save_fix.bps)
+- [QoL con la corrección del guardado](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps)
+
+Aplica solo uno a la v1.2 original en español (CRC32 `836E76CA`). El [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) la detecta y te deja elegir. La v1.1 no cambia. El parche no recupera partidas que la v1.2 original no guardó bien. El conversor de partidas en inglés no es para la versión en español.
 
 ## What is Jessie & James Edition?
 

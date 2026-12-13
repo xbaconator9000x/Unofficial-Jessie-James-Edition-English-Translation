@@ -149,7 +149,7 @@ function initEnglishPatcher() {
     reset(); busy = true; refresh();
     try {
       const edge = result.route[0];
-      save(await readPatch(edge, null), edge.path.split("/").pop());
+      save(await readPatch(edge, null), edge.download || edge.path.split("/").pop());
       if (result.qol) trackPatcherEvent(PATCH_EVENTS.officialBps);
       status.textContent = "Patch downloaded";
       note("Verified BPS patch for the selected ROM and option.");

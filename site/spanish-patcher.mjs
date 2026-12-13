@@ -106,7 +106,7 @@ download.addEventListener("click",async () => {
       throw Error("Selecciona una ROM original compatible o descarga el BPS de la v1.2 desde los enlaces de abajo.");
     const edge = pick?.route?.length === 1 ? pick.route[0] : manifest.patches.find(x => x.from === "16777216:805E24CA" && x.to === manifest.target);
     if (!edge) throw Error("No hay un parche completo disponible.");
-    const bytes = await readPatch(edge,null); save(bytes,edge.path.split("/").pop());
+    const bytes = await readPatch(edge,null); save(bytes,edge.download || edge.path.split("/").pop());
     if (edge.id !== "save") trackPatcherEvent(PATCH_EVENTS.spanishBps);
     status.textContent = "Descarga del parche iniciada";
     note("Parche verificado: v" + edge.version);

@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=14">
   <script src="player.js?v=4" defer></script>
-  <script type="module" src="patcher.mjs?v=english-auto-1"></script>
-  <script type="module" src="spanish-patcher.mjs?v=12save"></script>
+  <script type="module" src="patcher.mjs?v=qol105"></script>
+  <script type="module" src="spanish-patcher.mjs?v=qol105"></script>
 </head>
 <body data-downloads-suspended="false">
   <a class="skip" href="#content">Skip to content</a>
@@ -35,7 +35,7 @@
         <h1>Jessie &amp; James <span>Edition</span></h1>
         <p>Quality of Life (QoL) Improvements</p>
       </div>
-      <p class="version"><span>Original game by MrNightology: v1.1</span><span>My QoL patches: v1.04</span></p>
+      <p class="version"><span>Original game by MrNightology</span><span>My QoL patches: v1.05</span></p>
       <p class="project-intro">Now that RasenVolt's official English translation is available, I'm only offering quality-of-life (QoL) upgrades for the official English translation and the original Spanish ROM hack.</p>
     </header>
 
@@ -59,7 +59,7 @@
       <section class="window" id="choose-version" aria-labelledby="choose-title">
         <h2 id="choose-title">Choose your version</h2>
         <div class="window-body">
-          <p>The v1.04 QoL patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes.</p>
+          <p>The QoL patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes. Use QoL v1.05 for game v1.2 or QoL v1.04 for game v1.1.</p>
           <div class="edition-choices">
             <article class="edition-choice">
               <h3>Official English + QoL</h3>
@@ -201,7 +201,7 @@
         <span id="english-v12"></span>
         <h2>Official English patcher</h2>
         <div class="window-body">
-          <p><strong>Latest QoL patch: v<span id="official-latest-version">1.04</span></strong> · <a href="#spanish" lang="es">Parche en español</a></p>
+          <p><strong>QoL v<span id="official-latest-version">1.04</span> for English v1.1 · QoL v1.05 for English v1.2</strong> · <a href="#spanish" lang="es">Parche en español</a></p>
           <p>Choose your official English ROM from <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> (<a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official release announcement</a>). The patcher detects v1.1 or v1.2 and matches it to the right patch. Supported older English QoL builds can also be updated.</p>
           <p class="small">Everything runs on your device. No ROM or save is uploaded. Keep a backup of both.</p>
           <div class="patcher-controls">
@@ -211,7 +211,7 @@
           <div id="official-mode-options" hidden>
             <label for="official-mode"><strong>What do you want to install?</strong></label>
             <select class="patch-input" id="official-mode" disabled>
-              <option value="qol" selected>QoL v1.04 + save fix</option>
+              <option value="qol" selected>QoL v1.05 + save fix</option>
               <option value="save">Save fix only</option>
             </select>
           </div>
@@ -224,7 +224,7 @@
           <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
           </div>
           <p>Unpatched official English v1.2 writes junk instead of saving your game. Both v1.2 options fix this. Choose only one.</p>
-          <p class="small"><a href="https://raw.githubusercontent.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/main/downloads/jessie-james-official-english-qol-v1.04-872a3aae.bps">Manual v1.1 QoL BPS download</a> · <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.04-english-v1.2-save-fix">Manual v1.2 BPS downloads, save converter and release notes</a></p>
+          <p class="small"><a href="https://raw.githubusercontent.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/main/downloads/jessie-james-official-english-qol-v1.04-872a3aae.bps">Manual v1.1 QoL BPS download</a> · <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05">v1.2 patches, save converter and release notes</a></p>
           <details>
             <summary>Can I bring my old save across?</summary>
             <p>The separate Python converter copies v1.1 saves and moves the extended story flags to the v1.2 layout. It won't overwrite your original. It can't recover junk saves from unpatched v1.2 or restore progression flags already overwritten in v1.1. It prints a note when it has to guess how to split shared flag and variable data.</p>
@@ -237,7 +237,7 @@
       <section class="window" id="spanish">
         <h2 lang="es">Español + QoL</h2>
         <div class="window-body" lang="es">
-          <p><strong>Parche de mejoras para la versión en español: v<span id="es-latest-version">1.04</span></strong></p>
+          <p><strong>QoL v<span id="es-latest-version">1.04</span> para la v1.1 en español · QoL v1.05 para la v1.2 en español</strong></p>
           <p class="small" id="es-hosted-patch-status" role="status">Comprobando la disponibilidad del parche…</p>
           <p>Selecciona la <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español</a>, una versión anterior compatible del parche QoL o la v1.2 original en español. El parcheador detecta la versión. No utilices FireRed sin modificar ni una versión inglesa.</p>
           <p class="small">La ROM no sale de tu dispositivo. Guarda una copia de la ROM original y de tu partida antes de aplicar el parche.</p>
@@ -248,7 +248,7 @@
           <div id="es-mode-options" hidden>
             <label for="es-mode"><strong>Elige qué quieres instalar en la v1.2</strong></label>
             <select id="es-mode" disabled>
-              <option value="qol">QoL + corrección del guardado</option>
+              <option value="qol">QoL v1.05 + corrección del guardado</option>
               <option value="save">Solo la corrección del guardado</option>
             </select>
           </div>
@@ -258,7 +258,7 @@
           <pre id="es-patch-log" class="patch-log" aria-label="Informe de diagnóstico" tabindex="0"></pre>
           <p><button class="menu-button" id="es-copy-report" type="button">Descargar informe de diagnóstico</button></p>
           <p class="small">Si encuentras algún problema, puedes adjuntar el informe al <a href="https://tally.so/r/M1N2oE">formulario privado de errores</a>. No envíes archivos ROM. No distribuyo ROMs ya parcheadas.</p>
-          <p class="small"><a href="patches/Jessie_James_Spanish_v1.2_save_fix.bps" download>Descargar solo la corrección del guardado (BPS)</a> · <a href="patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps" download>Descargar QoL con la corrección (BPS)</a></p>
+          <p class="small"><a href="patches/Jessie_James_Spanish_v1.2_save_fix.bps" download>Descargar solo la corrección del guardado (BPS)</a> · <a href="patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps" download="Jessie_James_Spanish_QoL_v1.05_on_v1.2_save_fix.bps">Descargar QoL v1.05 con la corrección (BPS)</a></p>
           <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
           </div>
           <p>La v1.2 original en español no guarda bien la partida: escribe datos que el juego no puede cargar. El parche QoL para la v1.2 ya incluye la corrección. Aplica solo uno de los dos parches, siempre sobre la v1.2 original en español.</p>
@@ -283,6 +283,10 @@
 
       <section class="window" id="changelog">
         <h2>Changelog</h2>
+        <div class="window-body">
+          <h3>QoL v1.05</h3>
+          <p>QoL now supports English and Spanish v1.2, with the save fix included. The v1.1 QoL patches stay on v1.04. <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05">Downloads and release notes</a>.</p>
+        </div>
         <div class="window-body" id="changes"><p>Quality-of-life release history.</p></div>
       </section>
     </main>

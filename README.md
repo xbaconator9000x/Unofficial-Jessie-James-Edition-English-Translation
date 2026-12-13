@@ -26,9 +26,9 @@
 
 ## Releases
 
-**v1.04 -- 28 November 2026**
+**[QoL v1.05](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05) -- 13 December 2026**
 
-Pick your ROM in the browser patcher and it detects the English version automatically. The v1.1 downloads are unchanged. Spanish v1.2 also needs a save fix, which is available on its own or with QoL.
+QoL v1.05 is for the English and Spanish v1.2 ROMs. Both QoL patches include the save fix. The existing v1.1 downloads are still QoL v1.04 and haven’t changed. Pick your language and ROM in the browser patcher and it detects the version automatically.
 
 | Edition | Required base ROM | BPS patch | Browser patcher |
 | --- | --- | --- | --- |
@@ -43,9 +43,9 @@ The output CRC32 values are `872A3AAE` (official English QoL) and `2EB1C266` (Sp
 
 ### Official English v1.2 save fix
 
-The official English v1.2 ROM can't save properly without a fix. After the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official) detects v1.2, choose **Save fix only** or **QoL v1.04 + save fix**. Both start from the unpatched official English v1.2 ROM (CRC32 `89DA40B6`). Apply one, not both.
+The official English v1.2 ROM can't save properly without a fix. After the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official) detects v1.2, choose **Save fix only** or **QoL v1.05 + save fix**. Both start from the unpatched official English v1.2 ROM (CRC32 `89DA40B6`). Apply one, not both.
 
-Get the standalone BPS files and optional v1.1 save converter from the [v1.2 release](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.04-english-v1.2-save-fix). The converter cannot restore flags already lost to the v1.1 progression bug or recover junk saves made on unpatched v1.2. I tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.
+Get the standalone BPS files and optional v1.1 save converter from the [v1.2 release](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05). The converter cannot restore flags already lost to the v1.1 progression bug or recover junk saves made on unpatched v1.2. I tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.
 
 ## Prefer to play español?
 
@@ -66,7 +66,7 @@ Utiliza la ROM original FINAL v1.1 en español (CRC32 `805E24CA`), la versión e
 La v1.2 original en español tampoco guarda bien la partida. He añadido un parche que lo corrige y una versión del parche QoL que ya incluye esa corrección.
 
 - [Solo la corrección del guardado](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/patches/Jessie_James_Spanish_v1.2_save_fix.bps)
-- [QoL con la corrección del guardado](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps)
+- [QoL v1.05 con la corrección del guardado](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05)
 
 Aplica solo uno a la v1.2 original en español (CRC32 `836E76CA`). El [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) la detecta y te deja elegir. La v1.1 no cambia. El parche no recupera partidas que la v1.2 original no guardó bien. El conversor de partidas en inglés no es para la versión en español.
 

@@ -32,7 +32,7 @@ assert.deepEqual(cards.map(card=>card.match(/href="#([^"]+)"/)[1]),["official","
 assert.ok(cards[0].includes("Official English v1.1")&&cards[1].includes("FINAL v1.1 en español"));
 assert.ok(chooser.includes("official English translation")&&chooser.includes("original Spanish release"));
 assert.ok([...nav.matchAll(/href="#([^"]+)"/g)].every(x=>sectionIds.includes(x[1])));
-assert.ok(html.includes("Original game by MrNightology: v1.1")&&html.includes("My QoL patches: v1.04"));
+assert.ok(html.includes("Original game by MrNightology")&&html.includes("My QoL patches: v1.05"));
 for (const id of ["official","spanish"]) {
   const section=html.match(new RegExp('<section class="window" id="'+id+'">[\\s\\S]*?<\\/section>'))[0];
   assert.ok(section.includes('href="#choose-version"'));
@@ -52,3 +52,8 @@ const gallery=html.match(/<section class="window" id="qol-screenshots">[\s\S]*?<
 assert.deepEqual([...gallery.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]),["english-battle-mode.gif","english-hard-mode.gif","english-exp-all.png","english-save-mode.png","english-battle-qol.gif","english-battle-qol-2.gif"]);
 assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,8);
 console.log("Two independent QoL routes, navigation order and separate controls passed");
+
+assert.ok(html.includes("QoL v1.05 + save fix"));
+assert.ok(html.includes("QoL v1.05 + corrección del guardado"));
+assert.ok(html.includes("QoL v1.05 for English v1.2"));
+assert.ok(html.includes("QoL v1.05 para la v1.2 en español"));

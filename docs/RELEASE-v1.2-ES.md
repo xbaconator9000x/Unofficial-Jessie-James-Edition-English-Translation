@@ -3,7 +3,7 @@
 La v1.2 original en español tampoco guarda bien la partida. Al guardar, escribe datos que el juego no puede cargar. He añadido un parche para corregirlo.
 
 - **Solo la corrección del guardado:** si quieres seguir jugando a la versión original sin mis cambios de QoL, usa este parche.
-- **QoL con la corrección del guardado:** si quieres mis mejoras de QoL, usa este. Ya incluye la corrección, así que no necesitas aplicar el otro parche.
+- **QoL v1.05 con la corrección del guardado:** si quieres mis mejoras de QoL, usa este. Ya incluye la corrección, así que no necesitas aplicar el otro parche.
 
 Aplica uno de los dos a la ROM original de la v1.2 en español (CRC32 `836E76CA`). El [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) detecta la versión y te deja elegir.
 

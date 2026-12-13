@@ -43,6 +43,11 @@ for(const id of ["rom-file","patch-file","patch-run","patch-download","patch-sta
 }
 assert.ok(read("spanish-patcher.mjs").includes("patches/spanish-releases.json"));
 assert.ok(read("patcher.mjs").includes("patches/official-releases.json"));
+assert.match(nav, /<a href="#official">Patches<\/a>/, "Patches must jump to the live English ROM picker, not its promo card");
+const english = html.split('<section class="window" id="official">')[1].split("</section>")[0];
+assert.ok(english.indexOf('href="#spanish"') < english.indexOf('id="official-rom-file"'), "Show the Spanish patch directly above the English picker");
+const spanish = html.split('<section class="window" id="spanish">')[1].split("</section>")[0];
+assert.ok(spanish.indexOf('id="es-rom-file"') < spanish.indexOf("Modo difícil opcional"), "Keep the Spanish file picker above the long feature notes");
 const gallery=html.match(/<section class="window" id="qol-screenshots">[\s\S]*?<\/section>/)[0];
 assert.deepEqual([...gallery.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]),["english-battle-mode.gif","english-hard-mode.gif","english-exp-all.png","english-save-mode.png","english-battle-qol.gif","english-battle-qol-2.gif"]);
 assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,8);

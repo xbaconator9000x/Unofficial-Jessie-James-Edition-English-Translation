@@ -83,6 +83,7 @@ jobs:
           node tests/bps.test.mjs
           node tests/english-v12-patcher.test.mjs
           node tests/spanish-v12-patcher.test.mjs
+          node tests/official-four-languages.test.mjs
           python3 - <<'PY'
           import hashlib, json, struct, zlib
           from pathlib import Path
@@ -170,7 +171,7 @@ jobs:
           assert 'data-downloads-suspended="false"' in html
           assert 'class="suspension-notice"' not in html
           manifests = [json.loads((site / "patches" / name).read_text()) for name in
-              ("spanish-releases.json", "official-releases.json", "english-v12-save-fixes.json", "spanish-v12-save-fixes.json")]
+              ("spanish-releases.json", "official-releases.json", "english-v12-save-fixes.json", "spanish-v12-save-fixes.json", "additional-v12-qol.json")]
           # Retain only verified manifest files and the existing verified aliases.
           required = {Path(e["path"]).name: e["sha256"] for m in manifests for e in m["patches"]}
           spanish = manifests[0]

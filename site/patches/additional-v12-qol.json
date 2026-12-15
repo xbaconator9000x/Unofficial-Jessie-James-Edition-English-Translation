@@ -1,0 +1,30 @@
+{
+  "patches": [
+    {
+      "id": "qol",
+      "path": "patches/Jessie_James_Korean_QoL_v1.2.bps",
+      "from": "17825792:9526CB68",
+      "to": "17825792:3F0E8BCE",
+      "bytes": 441038,
+      "crc": "6AB14FB9",
+      "sha256": "249ed3fd606fc9093505bdb51056c1eb8a59767f293082fd006b5a07530253fa",
+      "output": "Jessie_James_Korean_QoL_v1.2.gba",
+      "version": "1.2",
+      "officialRom": "Team_Rocket_JessieJames_v1.2_한국어.gba",
+      "download": "Jessie_James_Korean_QoL_v1.2.bps"
+    },
+    {
+      "id": "qol",
+      "path": "patches/Jessie_James_Chinese_QoL_v1.2.bps",
+      "from": "33554432:F594C1EE",
+      "to": "33554432:455E0342",
+      "bytes": 410365,
+      "crc": "6AAA1255",
+      "sha256": "a02cad1a65c87a1d00c4a39620033bfc0e96cae82910ec6897904558d73c101b",
+      "output": "Jessie_James_Chinese_QoL_v1.2.gba",
+      "version": "1.2",
+      "officialRom": "Team_Rocket_Jessie_James_v1_2_简体中文.gba",
+      "download": "Jessie_James_Chinese_QoL_v1.2.bps"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ assert.ok(workflow.includes("Publish verified BPS files to both launchers"), "De
 assert.ok(workflow.includes("Build verified secondary launcher"), "Deployment must support bookmarked secondary launcher links");
 assert.ok(html.includes('<a href="launcher.html">@xbaconator9000x</a>'), "The existing secondary launcher link must remain");
 assert.ok(content("site/build_secondary_launcher.py").includes('data-patch-base="launcher-patches/"'), "Legacy launcher must route its verified patches independently");
-const statement = "Now that RasenVolt's official English translation is available, I'm only offering quality-of-life (QoL) upgrades for the official English translation and the original Spanish ROM hack.";
+const statement = "These are my quality-of-life (QoL) patches for the official English, Spanish, Korean and Simplified Chinese versions of Jessie & James Edition.";
 assert.ok(html.includes(statement) && readme.includes(statement));
 assert.ok(!/unofficial english|two english versions|translation history|my unofficial translation/i.test(html.replaceAll("Unofficial-Jessie-James-Edition-English-Translation","")));
 assert.ok(!/unofficial english|two english versions|translation history|my unofficial translation/i.test(readme.replaceAll("Unofficial-Jessie-James-Edition-English-Translation","")));

@@ -21,18 +21,18 @@ assert.equal(findRoute(es.patches,"16777216:1C4A1771",es.target).length,1);
 for(const crc of ["7C042814","0486144D","58F089B9","222A0072"]) assert.equal(findRoute(es.patches,"16777216:"+crc,es.target).length,2);
 const html=read("index.html"), nav=html.match(/<nav class="main-menu"[\s\S]*?<\/nav>/)[0];
 const sectionIds=[...html.matchAll(/<section class="window" id="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(sectionIds,["choose-version","story","translation","screenshots","qol-screenshots","fanart","official","spanish","report","changelog"]);
+assert.deepEqual(sectionIds,["choose-version","story","translation","screenshots","qol-screenshots","fanart","official","spanish","korean","chinese","save-converter","report","changelog"]);
 assert.ok(html.includes('<span id="english-v12"></span>'), "Keep the old v1.2 bookmark");
 assert.ok(html.includes('id="es-hosted-patch-status"'));
 const chooser=html.match(/<section class="window" id="choose-version"[\s\S]*?<\/section>/)[0];
 const cards=[...chooser.matchAll(/<article class="edition-choice[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(x=>x[1]);
-assert.equal(cards.length,2);
+assert.equal(cards.length,4);
 assert.ok(html.indexOf('<div class="music-strip"')<html.indexOf(nav)&&html.indexOf(nav)<html.indexOf(chooser));
-assert.deepEqual(cards.map(card=>card.match(/href="#([^"]+)"/)[1]),["official","spanish"]);
-assert.ok(cards[0].includes("Official English v1.1")&&cards[1].includes("FINAL v1.1 en español"));
+assert.deepEqual(cards.map(card=>card.match(/href="#([^"]+)"/)[1]),["official","spanish","korean","chinese"]);
+assert.ok(cards[0].includes("official English v1.2")&&cards[1].includes("v1.2 oficial en español"));
 assert.ok(chooser.includes("official English translation")&&chooser.includes("original Spanish release"));
 assert.ok([...nav.matchAll(/href="#([^"]+)"/g)].every(x=>sectionIds.includes(x[1])));
-assert.ok(html.includes("Original game by MrNightology")&&html.includes("My QoL patches: v1.05"));
+assert.ok(html.includes("Original game by MrNightology")&&html.includes("QoL for official game v1.2"));
 for (const id of ["official","spanish"]) {
   const section=html.match(new RegExp('<section class="window" id="'+id+'">[\\s\\S]*?<\\/section>'))[0];
   assert.ok(section.includes('href="#choose-version"'));
@@ -51,9 +51,9 @@ assert.ok(spanish.indexOf('id="es-rom-file"') < spanish.indexOf("Modo difícil o
 const gallery=html.match(/<section class="window" id="qol-screenshots">[\s\S]*?<\/section>/)[0];
 assert.deepEqual([...gallery.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]),["english-battle-mode.gif","english-hard-mode.gif","english-exp-all.png","english-save-mode.png","english-battle-qol.gif","english-battle-qol-2.gif"]);
 assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,8);
-console.log("Two independent QoL routes, navigation order and separate controls passed");
+console.log("Four independent QoL routes, navigation order and separate controls passed");
 
-assert.ok(html.includes("QoL v1.05 + save fix"));
-assert.ok(html.includes("QoL v1.05 + corrección del guardado"));
-assert.ok(html.includes("QoL v1.05 for English v1.2"));
-assert.ok(html.includes("QoL v1.05 para la v1.2 en español"));
+assert.ok(html.includes("Older QoL patch + save fix"));
+assert.ok(html.includes("Parche QoL anterior + corrección del guardado"));
+assert.ok(html.includes("QoL for official English v1.2"));
+assert.ok(html.includes("QoL para la v1.2 oficial en español"));

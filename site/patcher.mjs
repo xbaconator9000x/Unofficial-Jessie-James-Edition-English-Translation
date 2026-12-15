@@ -2,6 +2,10 @@ import {identify, findRoute, validateEdge, applyBps} from "./bps.mjs";
 import {trackPatcherEvent, PATCH_EVENTS} from "./patch-events.mjs";
 
 export function selectEnglishRoute(v11, v12, key, mode = "qol") {
+  if (v12.officialBase && key === v12.officialBase) {
+    const edge = v12.patches.find(edge => edge.id === "qol" && edge.from === key);
+    return {edition: "1.2-official", label: "Official English v1.2", route: edge ? [edge] : null, target: edge?.to, output: edge?.output, qol: true};
+  }
   if (key === v12.base) {
     const edge = v12.patches.find(edge => edge.id === mode && edge.from === key);
     return {edition: "1.2", label: "Official English v1.2", route: edge ? [edge] : null,
@@ -89,8 +93,8 @@ function initEnglishPatcher() {
       status.textContent = "Already up to date";
       note("No patch required.");
     } else {
-      status.textContent = result.edition === "1.2" ? "Official English v1.2 detected. Choose what to install." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
-      note("Patch: " + (result.edition === "1.2" ? (result.qol ? "QoL + save fix" : "Save fix only") :
+      status.textContent = result.edition === "1.2-official" ? "Official English v1.2 detected. Ready to apply QoL." : result.edition === "1.2" ? "Official English v1.2 detected. Choose what to install." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
+      note("Patch: " + (result.edition === "1.2-official" ? "QoL for official v1.2" : result.edition === "1.2" ? (result.qol ? "QoL + save fix" : "Save fix only") :
         result.route.map(edge => "v" + edge.version).join(" → ")));
     }
   }

@@ -1,6 +1,10 @@
 import {identify,findRoute,validateEdge,applyBps} from "./bps.mjs";
 import {trackPatcherEvent, PATCH_EVENTS} from "./patch-events.mjs";
 export function selectSpanishRoute(v11, v12, key, mode = "qol") {
+  if (v12.officialBase && key === v12.officialBase) {
+    const edge = v12.patches.find(edge => edge.id === "qol" && edge.from === key);
+    return {edition: "1.2-official", label: "Versión oficial en español v1.2", route: edge ? [edge] : null, target: edge?.to, output: edge?.output};
+  }
   if (key === v12.base) {
     const edge = v12.patches.find(edge => edge.id === mode && edge.from === key);
     return {edition:"1.2", label:"Versión original en español v1.2", route:edge ? [edge] : null, target:edge?.to, output:edge?.output};
@@ -55,6 +59,7 @@ function describe() {
   } else {
     status.textContent = "ROM compatible";
     if (pick.edition === "1.2") note("Parche: " + mode.selectedOptions[0].textContent);
+    else if (pick.edition === "1.2-official") note("Parche QoL para la v1.2 oficial.");
     else note("Actualización: " + pick.route.map(edge => "v" + edge.version).join(" → "));
   }
 }
@@ -114,6 +119,6 @@ download.addEventListener("click",async () => {
   } catch(e) { fail(e); } finally { lock(false); }
 });
 reportButton.addEventListener("click",() => { if (report.length) save(report.join("\n")+"\n","jessie-james-informe-es.txt"); });
-(async()=>{reset(); lock(true); try { const r = await fetch("patches/spanish-releases.json",{cache:"no-cache"}); if (!r.ok) throw Error("No se ha podido cargar la información del parche español."); const next = await fetch("patches/spanish-v12-save-fixes.json",{cache:"no-cache"}); if (!next.ok) throw Error("No se ha podido cargar la información de la v1.2."); [manifest,v12] = await Promise.all([r.json(),next.json()]); el("latest-version").textContent = manifest.latest; lock(false); if (downloadsSuspended) { el("hosted-patch-status").textContent = "Las descargas de parches están suspendidas temporalmente."; status.textContent = "Descargas suspendidas"; return; } await check(); const full = manifest.patches.find(x=>x.from==="16777216:805E24CA"&&x.to===manifest.target); try { const result=await fetch(hostedPath(full.path)+"?sha="+full.sha256,{method:"HEAD",cache:"no-cache"}); el("hosted-patch-status").textContent=result.ok?"Parche disponible en esta web.":"Parche no disponible en la web. Puedes seleccionar el archivo BPS correspondiente."; } catch { el("hosted-patch-status").textContent="No se ha podido comprobar la disponibilidad del parche."; } } catch(e){ fail(e); lock(false); } })();
+(async()=>{reset(); lock(true); try { const r = await fetch("patches/spanish-releases.json",{cache:"no-cache"}); if (!r.ok) throw Error("No se ha podido cargar la información del parche español."); const next = await fetch("patches/spanish-v12-save-fixes.json",{cache:"no-cache"}); if (!next.ok) throw Error("No se ha podido cargar la información de la v1.2."); [manifest,v12] = await Promise.all([r.json(),next.json()]); el("latest-version").textContent = manifest.latest; lock(false); if (downloadsSuspended) { el("hosted-patch-status").textContent = "Las descargas de parches están suspendidas temporalmente."; status.textContent = "Descargas suspendidas"; return; } await check(); const full = v12.patches.find(x=>x.from===v12.officialBase&&x.id==="qol") || manifest.patches.find(x=>x.from==="16777216:805E24CA"&&x.to===manifest.target); try { const result=await fetch(hostedPath(full.path)+"?sha="+full.sha256,{method:"HEAD",cache:"no-cache"}); el("hosted-patch-status").textContent=result.ok?"Parche disponible en esta web.":"Parche no disponible en la web. Puedes seleccionar el archivo BPS correspondiente."; } catch { el("hosted-patch-status").textContent="No se ha podido comprobar la disponibilidad del parche."; } } catch(e){ fail(e); lock(false); } })();
 }
 if (typeof document !== "undefined" && document.getElementById("es-rom-file")) initSpanishPatcher();

@@ -9,17 +9,17 @@ const load = path => readFileSync(new URL(path, site));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const manifest = JSON.parse(load("patches/english-v12-save-fixes.json"));
 assert.equal(manifest.base, "16777216:89DA40B6");
-assert.deepEqual(manifest.patches.map(e => [e.id, e.to]), [
+assert.deepEqual(manifest.patches.filter(e => e.from === manifest.base).map(e => [e.id, e.to]), [
   ["save", "16777216:847DA691"], ["qol", "16777216:9D8122BB"]
 ]);
 const official = JSON.parse(load("patches/official-releases.json"));
 assert.equal(selectEnglishRoute(official, manifest, manifest.base).target, manifest.patches[1].to);
 assert.equal(selectEnglishRoute(official, manifest, manifest.base, "unknown").route, null);
-for (const edge of manifest.patches) {
+for (const edge of manifest.patches.filter(e => e.from === manifest.base)) {
   const bytes = load(edge.path);
   await checkPatch(bytes, edge);
   assert.equal(selectEnglishRoute(official, manifest, manifest.base, edge.id).target, edge.to);
-  assert.equal(selectEnglishRoute(official, manifest, edge.to).edition, "1.2-fixed");
+  assert.equal(selectEnglishRoute(official, manifest, edge.to).edition, edge.to === manifest.officialBase ? "1.2-official" : "1.2-fixed");
   await assert.rejects(checkPatch(bytes, {...edge, sha256: "0".repeat(64)}), /SHA-256 mismatch/);
   await assert.rejects(checkPatch(bytes, {...edge, from: "16777216:9ED6BE84"}), /does not match/);
   assert.throws(() => applyBps(new Uint8Array(16777216), bytes), /Wrong ROM checksum/);

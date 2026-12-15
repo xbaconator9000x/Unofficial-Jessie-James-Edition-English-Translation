@@ -22,30 +22,43 @@
 
 ---
 
-> Now that RasenVolt's official English translation is available, I'm only offering quality-of-life (QoL) upgrades for the official English translation and the original Spanish ROM hack.
+> These are my quality-of-life (QoL) patches for the official English, Spanish, Korean and Simplified Chinese versions of Jessie & James Edition.
 
 ## Releases
 
-**[QoL v1.05](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05) -- 13 December 2026**
+The first v1.2 builds didn't save properly. I found the cause and sent the fix to MrNightology, who added it to all four official downloads. The current patches are for those updated ROMs. If your v1.2 CRC32 doesn't match, get a fresh copy from the official release.
 
-QoL v1.05 is for the English and Spanish v1.2 ROMs. Both QoL patches include the save fix. The existing v1.1 downloads are still QoL v1.04 and haven’t changed. Pick your language and ROM in the browser patcher and it detects the version automatically.
-
-| Edition | Required base ROM | BPS patch | Browser patcher |
+| Edition | Official v1.2 ROM | BPS patch | Browser patcher |
 | --- | --- | --- | --- |
-| **Official English QoL v1.04** | RasenVolt's official English v1.1 (`9ED6BE84`) or a supported earlier official English QoL build | [Download](downloads/jessie-james-official-english-qol-v1.04-872a3aae.bps) | [Official English QoL](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official) |
-| **Spanish QoL v1.04** | Spanish FINAL v1.1 (`805E24CA`) or supported earlier Spanish QoL versions | [Download full patch](downloads/jessie-james-spanish-qol-v1.04-2eb1c266.bps) | [Español QoL](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) |
+| Official English | `Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba` (CRC32 `847DA691`) | [Download](site/patches/Jessie_James_English_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official) |
+| Español | `Team Rocket Jessie&James FINAL v1.2.gba` (CRC32 `8EC990ED`) | [Download](site/patches/Jessie_James_Spanish_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) |
+| 한국어 | `Team_Rocket_JessieJames_v1.2_한국어.gba` (CRC32 `9526CB68`) | [Download](site/patches/Jessie_James_Korean_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#korean) |
+| 简体中文 | `Team_Rocket_Jessie_James_v1_2_简体中文.gba` (CRC32 `F594C1EE`) | [Download](site/patches/Jessie_James_Chinese_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#chinese) |
 
-The full BPS patches are for the original ROMs listed above. If you're updating an earlier patched version, use the appropriate browser patcher or see the [v1.04 release notes and incremental patches](docs/RELEASE-v1.04.md).
+<details>
+<summary>Older English and Spanish patches</summary>
 
-The official English QoL patch retains RasenVolt's dialogue, original translation scripting and splash screen, with my QoL features, applicable fixes and Team Rocket theme music added. You'll need to get the [official English release](https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&s=19) first.
+**Official English QoL v1.04**: v1.1 source CRC32 `9ED6BE84`, QoL output `872A3AAE`. [Download v1.1 BPS](downloads/jessie-james-official-english-qol-v1.04-872a3aae.bps).
 
-The output CRC32 values are `872A3AAE` (official English QoL) and `2EB1C266` (Spanish QoL). The browser patchers verify compatibility and apply the patch locally on your device. Keep backups of your original ROM and save. No pre-patched ROMs are distributed here.
+**Spanish QoL v1.04**: v1.1 source CRC32 `805E24CA`, QoL output `2EB1C266`. [Download v1.1 BPS](downloads/jessie-james-spanish-qol-v1.04-2eb1c266.bps).
 
-### Official English v1.2 save fix
+[Earlier v1.2 save-fix release](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05) · [v1.04 changelog](docs/RELEASE-v1.04.md#changelog)
 
-The official English v1.2 ROM can't save properly without a fix. After the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official) detects v1.2, choose **Save fix only** or **QoL v1.05 + save fix**. Both start from the unpatched official English v1.2 ROM (CRC32 `89DA40B6`). Apply one, not both.
+</details>
 
-Get the standalone BPS files and optional v1.1 save converter from the [v1.2 release](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05). The converter cannot restore flags already lost to the v1.1 progression bug or recover junk saves made on unpatched v1.2. I tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.
+## Official English + QoL
+
+Use the updated official English v1.2 ROM: `Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba` (CRC32 `847DA691`). Choose it in the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official), then patch and download. To patch manually, apply the [English BPS](site/patches/Jessie_James_English_QoL_v1.2.bps) to that same ROM. The official translation stays intact.
+
+## Convert a v1.1 save
+
+v1.2 changed the save layout. The converter moves the story flags when bringing a v1.1 save across, whether it came from an official or QoL version, in any language. It won't change your original save or recover progress the old save bug already lost.
+
+Download [jj_save_convert.py](site/patches/jj_save_convert.py) and run:
+
+```sh
+python3 jj_save_convert.py OLD.sav NEW.sav
+```
 
 ## Prefer to play español?
 
@@ -55,20 +68,39 @@ Si prefieres jugar a la versión original en español, he preparado un parche co
 
 **Otras mejoras incluidas** -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.
 
-Novedades de v1.04: correcciones de errores, mejoras de IA y clases de entrenadores, restauración de la localización oficial en español de textos de movimientos, habilidades, Pokédex y mensajes de combate, y correcciones de los gráficos de la interfaz. Los textos originales de MrNightology se mantienen.
+La versión para la v1.2 oficial incluye todas las mejoras del parche inglés. También corrige el modo difícil y la opción de combate Moderno en español.
 
-[Ver las mejoras de la versión en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish).
+Utiliza la ROM oficial en español `Team Rocket Jessie&James FINAL v1.2.gba` (CRC32 `8EC990ED`). Selecciónala en el [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish), aplica el parche y descarga la ROM. Si prefieres hacerlo de forma manual, usa el [parche BPS en español](site/patches/Jessie_James_Spanish_QoL_v1.2.bps).
 
-Utiliza la ROM original FINAL v1.1 en español (CRC32 `805E24CA`), la versión española QoL v1.0 (`7C042814`), cualquiera de las versiones QoL v1.02 (`0486144D` o `58F089B9`), la versión QoL v1.03 (`222A0072`) o la compilación anterior de QoL v1.04 (`1C4A1771`). El resultado QoL v1.04 permanece en español (CRC32 `2EB1C266`). El parche es independiente de la traducción inglesa. No envíes ROMs ni archivos de guardado.
+La v1.2 oficial ya incluye la corrección del guardado. Si vienes de la v1.1, usa el [conversor de partidas](#convert-a-v11-save).
 
-### Corrección del guardado para la v1.2 en español
+## 한국어 + QoL
 
-La v1.2 original en español tampoco guarda bien la partida. He añadido un parche que lo corrige y una versión del parche QoL que ya incluye esa corrección.
+공식 한국어판에 편의 기능을 추가한 패치입니다. 원본 이야기와 대사는 그대로입니다.
 
-- [Solo la corrección del guardado](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/patches/Jessie_James_Spanish_v1.2_save_fix.bps)
-- [QoL v1.05 con la corrección del guardado](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05)
+**선택형 하드 모드** -- 트레이너 AI를 개선하고 포켓몬과 기술 구성을 조정했습니다. 레벨을 올리거나 플레이에 제한을 두지는 않았습니다.
 
-Aplica solo uno a la v1.2 original en español (CRC32 `836E76CA`). El [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) la detecta y te deja elegir. La v1.1 no cambia. El parche no recupera partidas que la v1.2 original no guardó bien. El conversor de partidas en inglés no es para la versión en español.
+**그 밖의 편의 기능** -- 클래식과 모던 배틀 모드(모던 모드에서는 물리·특수 분리, 갱신된 특성, 기술머신 재사용), 켜고 끌 수 있는 EXP. ALL, 성격에 따른 능력치 색상, L 버튼으로 보는 기술 정보와 상성 표시, 성격 민트, 은왕관과 금왕관, 노력치를 낮추는 나무열매, 파워 도구 6종, 로켓단 본부의 노력치·개체값 확인, 넓어진 가방과 다섯 자리 상점 가격.
+
+아래 공식 v1.2 ROM을 사용하세요. 저장 수정이 이미 적용된 버전입니다. `Team_Rocket_JessieJames_v1.2_한국어.gba` (CRC32 `9526CB68`). [한국어 패치 적용](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#korean) · [BPS 패치 다운로드](site/patches/Jessie_James_Korean_QoL_v1.2.bps).
+
+v1.1에서 가져오는 세이브는 변환해야 합니다. [jj_save_convert.py](site/patches/jj_save_convert.py)
+
+한국어 QoL 문구는 제가 번역했습니다. 한국어 원어민의 수정 제안을 환영합니다.
+
+## 简体中文 + QoL
+
+这个补丁为官方简体中文版加入便利功能，保留原版剧情和对话。
+
+**可选困难模式** -- 改进了训练家 AI，调整了队伍和招式，不靠提高等级或限制玩家来增加难度。
+
+**其他便利功能** -- 经典和现代对战模式（现代模式区分物理与特殊招式，更新特性效果，招式学习器可重复使用）、可开关的 EXP. ALL、用颜色标示性格影响的能力、按 L 查看招式详情、属性克制提示、性格薄荷、银色和金色王冠、降低努力值的树果、六种力量道具、火箭队总部的努力值和个体值查询、更大的背包和五位数商品价格。
+
+请使用下方列出的官方 v1.2 ROM。该版本已修复存档问题。 `Team_Rocket_Jessie_James_v1_2_简体中文.gba` (CRC32 `F594C1EE`). [应用简体中文补丁](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#chinese) · [下载 BPS 补丁](site/patches/Jessie_James_Chinese_QoL_v1.2.bps).
+
+从 v1.1 迁移的存档需要先转换。 [jj_save_convert.py](site/patches/jj_save_convert.py)
+
+简体中文 QoL 文本是我翻译的，欢迎母语玩家提出修改建议。
 
 ## What is Jessie & James Edition?
 
@@ -88,7 +120,7 @@ These are my additions, independent of MrNightology’s original game and RasenV
 
 ### Quality of life
 
-These are the gameplay options and conveniences I've added across both editions:
+These are the gameplay options and conveniences I've added across all four editions:
 
 - **Classic / Modern battles** -- Choose the original Gen 3 battle mechanics or the physical/special split and updated ability effects. TMs remain single-use in Classic Mode and are reusable in Modern Mode.
 - **Optional Hard Mode** -- Smarter trainer AI, revised teams and more strategic battles without simply raising enemy levels.
@@ -150,7 +182,7 @@ The website records anonymous visits and counts when a verified patch or ROM dow
 
 ## Testing and Bug Reports
 
-If you encounter a bug with either QoL patch, please use the form below.
+If you encounter a bug with any QoL patch, please use the form below.
 
 If you find something, [submit a private bug report](https://tally.so/r/M1N2oE). Screenshots or a short video help, especially if you can include the location, emulator, patch version and how to reproduce it.
 

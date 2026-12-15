@@ -25,7 +25,7 @@ secondary = main.replace(
 assert 'data-downloads-suspended="true"' not in secondary
 assert 'class="suspension-notice"' not in secondary
 assert 'data-patch-base="launcher-patches/"' in secondary
-assert secondary.count('class="patcher-controls"') == 2 and 'id="english-v12"' in secondary
+assert secondary.count('data-v12-language=') == 2 and 'id="english-v12"' in secondary
 assert all(f'id="{prefix}patch-run"' in secondary for prefix in ('es-', 'official-'))
 assert '<a href="launcher.html">@xbaconator9000x</a>' in secondary
 
@@ -36,7 +36,7 @@ assert '<a href="launcher.html">@xbaconator9000x</a>' in secondary
 mirror = SITE / "launcher-patches"
 mirror.mkdir(exist_ok=True)
 required = set()
-for manifest_name in ("spanish-releases.json", "official-releases.json", "english-v12-save-fixes.json", "spanish-v12-save-fixes.json"):
+for manifest_name in ("spanish-releases.json", "official-releases.json", "english-v12-save-fixes.json", "spanish-v12-save-fixes.json", "additional-v12-qol.json"):
     manifest = json.loads((SITE / "patches" / manifest_name).read_text(encoding="utf-8"))
     for edge in manifest["patches"]:
         source = SITE / edge["path"]

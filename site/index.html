@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Unofficial quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition in Spanish and official English, including the v1.2 save fixes.">
+  <meta name="description" content="Quality-of-life patches for Pokémon Team Rocket: Jessie &amp; James Edition in English, Spanish, Korean and Simplified Chinese.">
   <title>Team Rocket: Jessie & James Edition | QoL enhancements</title>
   <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/7/71/Team_Rocket_Logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pokémon Team Rocket: Jessie &amp; James Edition -- QoL enhancements">
-  <meta property="og:description" content="Unofficial QoL enhancements for the Spanish game and RasenVolt’s official English translation of Jessie &amp; James Edition. Fan cover artwork by SnowMudK99, used with permission.">
+  <meta property="og:description" content="Unofficial QoL patches for the four official v1.2 editions of Jessie &amp; James Edition.">
   <meta property="og:image" content="https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/media/jessie-james-cover-snowmudk99.jpg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1536">
@@ -20,8 +20,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=14">
   <script src="player.js?v=4" defer></script>
-  <script type="module" src="patcher.mjs?v=qol105"></script>
-  <script type="module" src="spanish-patcher.mjs?v=qol105"></script>
+  <script type="module" src="patcher.mjs?v=four-v12"></script>
+  <script type="module" src="spanish-patcher.mjs?v=four-v12"></script>
+  <script type="module" src="v12-patcher.mjs"></script>
 </head>
 <body data-downloads-suspended="false">
   <a class="skip" href="#content">Skip to content</a>
@@ -35,8 +36,8 @@
         <h1>Jessie &amp; James <span>Edition</span></h1>
         <p>Quality of Life (QoL) Improvements</p>
       </div>
-      <p class="version"><span>Original game by MrNightology</span><span>My QoL patches: v1.05</span></p>
-      <p class="project-intro">Now that RasenVolt's official English translation is available, I'm only offering quality-of-life (QoL) upgrades for the official English translation and the original Spanish ROM hack.</p>
+      <p class="version"><span>Original game by MrNightology</span><span>QoL for official game v1.2</span></p>
+      <p class="project-intro">These are my quality-of-life (QoL) patches for the official English, Spanish, Korean and Simplified Chinese versions of Jessie & James Edition.</p>
     </header>
 
     <main id="content">
@@ -59,19 +60,29 @@
       <section class="window" id="choose-version" aria-labelledby="choose-title">
         <h2 id="choose-title">Choose your version</h2>
         <div class="window-body">
-          <p>The QoL patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes. Use QoL v1.05 for game v1.2 or QoL v1.04 for game v1.1.</p>
+          <p>The QoL patches include my <a href="#translation">QoL improvements</a> and applicable bug fixes. Use the updated official v1.2 ROM for your language. English and Spanish v1.1 patches are still available for older builds.</p>
           <div class="edition-choices">
             <article class="edition-choice">
               <h3>Official English + QoL</h3>
               <p>RasenVolt's official translation with my QoL additions. Faithful to MrNightology's original dialogue.</p>
-              <p class="small choice-base"><strong>Requires:</strong> Official English v1.1, a supported older v1.1 QoL build, or unpatched official English v1.2.</p>
+              <p class="small choice-base"><strong>Requires:</strong> Updated official English v1.2. Legacy v1.1 builds are also detected.</p>
               <a class="menu-button" href="#official">Patch English ROM</a>
             </article>
             <article class="edition-choice" lang="es">
               <h3>Español + QoL</h3>
               <p>Los diálogos originales en español, con mis mejoras de calidad de vida y correcciones de localización.</p>
-              <p class="small choice-base"><strong>Requiere:</strong> FINAL v1.1 en español, una versión anterior compatible del parche QoL o la v1.2 original en español.</p>
+              <p class="small choice-base"><strong>Requiere:</strong> v1.2 oficial en español. También se detectan versiones anteriores compatibles.</p>
               <a class="menu-button" href="#spanish" aria-label="Obtener el parche Español + QoL">Obtener parche</a>
+            </article>
+            <article class="edition-choice" lang="ko">
+              <h3>한국어 + QoL</h3>
+              <p>공식 한국어 v1.2용 QoL 패치.</p>
+              <a class="menu-button" href="#korean">한국어 패치 적용</a>
+            </article>
+            <article class="edition-choice" lang="zh-Hans">
+              <h3>简体中文 + QoL</h3>
+              <p>适用于官方简体中文 v1.2 的 QoL 补丁。</p>
+              <a class="menu-button" href="#chinese">应用简体中文补丁</a>
             </article>
           </div>
           <p class="small original-links">Prefer the game without my changes? Get the <a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official English translation</a> or the <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">original Spanish release</a>.</p>
@@ -201,7 +212,7 @@
         <span id="english-v12"></span>
         <h2>Official English patcher</h2>
         <div class="window-body">
-          <p><strong>QoL v<span id="official-latest-version">1.04</span> for English v1.1 · QoL v1.05 for English v1.2</strong> · <a href="#spanish" lang="es">Parche en español</a></p>
+          <p><strong>QoL for official English v1.2 · Older English v1.1: QoL v<span id="official-latest-version">1.04</span></strong> · <a href="#spanish" lang="es">Parche en español</a></p>
           <p>Choose your official English ROM from <a href="https://x.com/RasenVolt" target="_blank" rel="noopener noreferrer">RasenVolt</a> (<a href="https://x.com/TeamRocketGBA/status/2126289020783096072?a=-cS06P4WTo4NdA5naok&amp;s=19" target="_blank" rel="noopener noreferrer">official release announcement</a>). The patcher detects v1.1 or v1.2 and matches it to the right patch. Supported older English QoL builds can also be updated.</p>
           <p class="small">Everything runs on your device. No ROM or save is uploaded. Keep a backup of both.</p>
           <div class="patcher-controls">
@@ -211,7 +222,7 @@
           <div id="official-mode-options" hidden>
             <label for="official-mode"><strong>What do you want to install?</strong></label>
             <select class="patch-input" id="official-mode" disabled>
-              <option value="qol" selected>QoL v1.05 + save fix</option>
+              <option value="qol" selected>Older QoL patch + save fix</option>
               <option value="save">Save fix only</option>
             </select>
           </div>
@@ -223,13 +234,8 @@
           <p class="small">If patching fails, send the diagnostic report with your <a href="https://tally.so/r/M1N2oE">private bug report</a>. Do not send ROM files. No pre-patched ROMs are distributed.</p>
           <noscript>Enable JavaScript to use the local ROM patcher.</noscript>
           </div>
-          <p>Unpatched official English v1.2 writes junk instead of saving your game. Both v1.2 options fix this. Choose only one.</p>
-          <p class="small"><a href="https://raw.githubusercontent.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/main/downloads/jessie-james-official-english-qol-v1.04-872a3aae.bps">Manual v1.1 QoL BPS download</a> · <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05">v1.2 patches, save converter and release notes</a></p>
-          <details>
-            <summary>Can I bring my old save across?</summary>
-            <p>The separate Python converter copies v1.1 saves and moves the extended story flags to the v1.2 layout. It won't overwrite your original. It can't recover junk saves from unpatched v1.2 or restore progression flags already overwritten in v1.1. It prints a note when it has to guess how to split shared flag and variable data.</p>
-            <p>Fixed v1.2 saves only work on the fixed v1.2 builds. I've tested saving, loading and a converted save in an emulator, not a full v1.2 playthrough.</p>
-          </details>
+          <p>Use <code>Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba</code> (CRC32 <code>847DA691</code>). The current official download already includes the save fix. The extra install options only appear for the first, uncorrected v1.2 build.</p>
+          <p class="small patcher-controls"><a href="patches/Jessie_James_English_QoL_v1.2.bps" download>Download English v1.2 BPS</a> · <a href="#save-converter">Convert a v1.1 save</a></p>
           <p class="small back-to-versions"><a href="#choose-version">Back to language selection</a>.</p>
         </div>
       </section>
@@ -237,7 +243,7 @@
       <section class="window" id="spanish">
         <h2 lang="es">Español + QoL</h2>
         <div class="window-body" lang="es">
-          <p><strong>QoL v<span id="es-latest-version">1.04</span> para la v1.1 en español · QoL v1.05 para la v1.2 en español</strong></p>
+          <p><strong>QoL para la v1.2 oficial en español · Para la v1.1: QoL v<span id="es-latest-version">1.04</span></strong></p>
           <p class="small" id="es-hosted-patch-status" role="status">Comprobando la disponibilidad del parche…</p>
           <p>Selecciona la <a href="https://www.whackahack.com/juegos/pokemon-team-rocket-jessie-james/" target="_blank" rel="noopener noreferrer">ROM original <em>Jessie &amp; James Edition FINAL v1.1</em> en español</a>, una versión anterior compatible del parche QoL o la v1.2 original en español. El parcheador detecta la versión. No utilices FireRed sin modificar ni una versión inglesa.</p>
           <p class="small">La ROM no sale de tu dispositivo. Guarda una copia de la ROM original y de tu partida antes de aplicar el parche.</p>
@@ -248,7 +254,7 @@
           <div id="es-mode-options" hidden>
             <label for="es-mode"><strong>Elige qué quieres instalar en la v1.2</strong></label>
             <select id="es-mode" disabled>
-              <option value="qol">QoL v1.05 + corrección del guardado</option>
+              <option value="qol">Parche QoL anterior + corrección del guardado</option>
               <option value="save">Solo la corrección del guardado</option>
             </select>
           </div>
@@ -258,23 +264,72 @@
           <pre id="es-patch-log" class="patch-log" aria-label="Informe de diagnóstico" tabindex="0"></pre>
           <p><button class="menu-button" id="es-copy-report" type="button">Descargar informe de diagnóstico</button></p>
           <p class="small">Si encuentras algún problema, puedes adjuntar el informe al <a href="https://tally.so/r/M1N2oE">formulario privado de errores</a>. No envíes archivos ROM. No distribuyo ROMs ya parcheadas.</p>
-          <p class="small"><a href="patches/Jessie_James_Spanish_v1.2_save_fix.bps" download>Descargar solo la corrección del guardado (BPS)</a> · <a href="patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps" download="Jessie_James_Spanish_QoL_v1.05_on_v1.2_save_fix.bps">Descargar QoL v1.05 con la corrección (BPS)</a></p>
+          <p class="small"><a href="patches/Jessie_James_Spanish_QoL_v1.2.bps" download>Descargar el parche QoL v1.2 (BPS)</a></p>
           <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
           </div>
-          <p>La v1.2 original en español no guarda bien la partida: escribe datos que el juego no puede cargar. El parche QoL para la v1.2 ya incluye la corrección. Aplica solo uno de los dos parches, siempre sobre la v1.2 original en español.</p>
-          <p class="small">El parche no recupera partidas que no se guardaron bien. Haz una copia de tu partida antes de cambiar de versión. El conversor de partidas en inglés no es para la versión en español.</p>
+          <p>Utiliza <code>Team Rocket Jessie&amp;James FINAL v1.2.gba</code> (CRC32 <code>8EC990ED</code>). La descarga oficial actual ya incluye la corrección del guardado.</p>
+          <p class="small">Si vienes de la v1.1, usa el <a href="#save-converter">conversor de partidas</a>.</p>
           <p>Este parche mantiene los diálogos originales de MrNightology en español y añade mis mejoras de calidad de vida y correcciones de errores. No es una nueva traducción.</p>
           <p><strong>Modo difícil opcional</strong> -- He escrito scripts propios para mejorar la IA de los entrenadores, he ampliado sus equipos y he dado más variedad a sus movimientos, sin subir los niveles ni imponer restricciones al jugador.</p>
           <p><strong>Otras mejoras incluidas</strong> -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.</p>
-          <p>Novedades de v1.04: correcciones de errores, mejoras de IA y clases de entrenadores, restauración de la localización oficial en español de textos de movimientos, habilidades, Pokédex y mensajes de combate, y correcciones de los gráficos de la interfaz. Los textos originales de MrNightology se mantienen.</p>
+          <p>El parche para la v1.2 oficial incluye todas las mejoras del inglés. También corrige el modo difícil y la opción de combate Moderno en español.</p>
           <p class="small back-to-versions"><a href="#choose-version">Elegir otra versión</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="korean" lang="ko" data-v12-language="Korean" data-bad-rom="이 ROM은 호환되지 않습니다. 아래 CRC32와 일치하는 공식 한국어 v1.2 ROM을 사용하세요." data-ok="패치가 완료되었습니다." data-failed="패치를 적용하지 못했습니다.">
+        <h2>한국어 + QoL</h2>
+        <div class="window-body">
+          <p>공식 한국어판에 편의 기능을 추가한 패치입니다. 원본 이야기와 대사는 그대로입니다.</p>
+          <p>아래 공식 v1.2 ROM을 사용하세요. 저장 수정이 이미 적용된 버전입니다. <code>Team_Rocket_JessieJames_v1.2_한국어.gba</code> (CRC32 <code>9526CB68</code>).</p>
+          <p class="small">ROM은 기기에서만 처리됩니다. 패치 전에 원본 ROM과 세이브를 백업하세요.</p>
+          <div class="patcher-controls">
+            <label for="korean-rom"><strong>1. ROM 선택 (.gba)</strong></label>
+            <input class="patch-input" id="korean-rom" type="file" accept=".gba,application/octet-stream" disabled>
+            <p><button class="menu-button" type="button" disabled>2. 패치 적용 및 ROM 다운로드</button> <a href="patches/Jessie_James_Korean_QoL_v1.2.bps" download>BPS 패치 다운로드</a></p>
+            <p role="status" aria-live="polite"></p>
+          </div>
+          <p><strong>선택형 하드 모드</strong> -- 트레이너 AI를 개선하고 포켓몬과 기술 구성을 조정했습니다. 레벨을 올리거나 플레이에 제한을 두지는 않았습니다.</p>
+          <p><strong>그 밖의 편의 기능</strong> -- 클래식과 모던 배틀 모드(모던 모드에서는 물리·특수 분리, 갱신된 특성, 기술머신 재사용), 켜고 끌 수 있는 EXP. ALL, 성격에 따른 능력치 색상, L 버튼으로 보는 기술 정보와 상성 표시, 성격 민트, 은왕관과 금왕관, 노력치를 낮추는 나무열매, 파워 도구 6종, 로켓단 본부의 노력치·개체값 확인, 넓어진 가방과 다섯 자리 상점 가격.</p>
+          <p class="small">v1.1에서 가져오는 세이브는 변환해야 합니다. <a href="#save-converter">jj_save_convert.py</a></p>
+          <p class="small">한국어 QoL 문구는 제가 번역했습니다. 한국어 원어민의 수정 제안을 환영합니다.</p>
+          <p class="small back-to-versions"><a href="#choose-version">다른 버전 선택</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="chinese" lang="zh-Hans" data-v12-language="Chinese" data-bad-rom="此 ROM 不兼容。请选择 CRC32 与下方一致的官方简体中文 v1.2 ROM。" data-ok="补丁已应用。" data-failed="无法应用补丁。">
+        <h2>简体中文 + QoL</h2>
+        <div class="window-body">
+          <p>这个补丁为官方简体中文版加入便利功能，保留原版剧情和对话。</p>
+          <p>请使用下方列出的官方 v1.2 ROM。该版本已修复存档问题。 <code>Team_Rocket_Jessie_James_v1_2_简体中文.gba</code> (CRC32 <code>F594C1EE</code>).</p>
+          <p class="small">ROM 只在你的设备上处理。打补丁前请备份原始 ROM 和存档。</p>
+          <div class="patcher-controls">
+            <label for="chinese-rom"><strong>1. 选择 ROM (.gba)</strong></label>
+            <input class="patch-input" id="chinese-rom" type="file" accept=".gba,application/octet-stream" disabled>
+            <p><button class="menu-button" type="button" disabled>2. 应用补丁并下载 ROM</button> <a href="patches/Jessie_James_Chinese_QoL_v1.2.bps" download>下载 BPS 补丁</a></p>
+            <p role="status" aria-live="polite"></p>
+          </div>
+          <p><strong>可选困难模式</strong> -- 改进了训练家 AI，调整了队伍和招式，不靠提高等级或限制玩家来增加难度。</p>
+          <p><strong>其他便利功能</strong> -- 经典和现代对战模式（现代模式区分物理与特殊招式，更新特性效果，招式学习器可重复使用）、可开关的 EXP. ALL、用颜色标示性格影响的能力、按 L 查看招式详情、属性克制提示、性格薄荷、银色和金色王冠、降低努力值的树果、六种力量道具、火箭队总部的努力值和个体值查询、更大的背包和五位数商品价格。</p>
+          <p class="small">从 v1.1 迁移的存档需要先转换。 <a href="#save-converter">jj_save_convert.py</a></p>
+          <p class="small">简体中文 QoL 文本是我翻译的，欢迎母语玩家提出修改建议。</p>
+          <p class="small back-to-versions"><a href="#choose-version">选择其他版本</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="save-converter">
+        <h2>Convert a v1.1 save</h2>
+        <div class="window-body">
+          <p>v1.2 changed the save layout. The converter moves the story flags when bringing a v1.1 save across, whether it came from an official or QoL version, in any language. It won't change your original save or recover progress the old save bug already lost.</p>
+          <p><a href="patches/jj_save_convert.py" download>Download jj_save_convert.py</a></p>
+          <pre><code>python3 jj_save_convert.py OLD.sav NEW.sav</code></pre>
         </div>
       </section>
 
       <section class="window" id="report">
         <h2>Testing and bug reports</h2>
         <div class="window-body">
-          <p>If you encounter a bug with either QoL patch, please report it using the form below.</p>
+          <p>If you encounter a bug with any QoL patch, please report it using the form below.</p>
           <p>If you find something, send it through. Screenshots or a short video help, especially if you can include the location, emulator, patch version and how to reproduce it.</p>
           <p><a class="menu-button" href="https://tally.so/r/M1N2oE" target="_blank" rel="noopener noreferrer">Submit a private bug report</a></p>
           <p class="small">No sign-in or personal details needed. Reports and attachments aren't public. Please don't upload ROMs or patches.</p>
@@ -284,8 +339,10 @@
       <section class="window" id="changelog">
         <h2>Changelog</h2>
         <div class="window-body">
+          <h3>QoL for the current official v1.2 downloads</h3>
+          <p>The first v1.2 builds didn't save properly. I found the cause and sent the fix to MrNightology, who added it to all four official downloads. The current patches are for those updated ROMs. If your v1.2 CRC32 doesn't match, get a fresh copy from the official release. Spanish now matches English, and the Korean and Simplified Chinese builds have localised QoL text.</p>
           <h3>QoL v1.05</h3>
-          <p>QoL now supports English and Spanish v1.2, with the save fix included. The v1.1 QoL patches stay on v1.04. <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05">Downloads and release notes</a>.</p>
+          <p>Earlier patches for the first English and Spanish v1.2 builds. For the current official downloads, use the patches above. <a href="https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/releases/tag/v1.05">Downloads and release notes</a>.</p>
         </div>
         <div class="window-body" id="changes"><p>Quality-of-life release history.</p></div>
       </section>

@@ -125,6 +125,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   font: 400 16px/1.65 var(--pixel-font);
 }
 .window-body { padding: 19px 22px 22px; }
+.window-body code { overflow-wrap: anywhere; }
+#save-converter pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#save-converter pre code { white-space: inherit; }
 .window-body h3 {
   margin: 22px 0 11px;
   padding-left: 12px;

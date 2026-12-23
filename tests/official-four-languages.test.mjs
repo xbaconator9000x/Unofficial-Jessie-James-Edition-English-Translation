@@ -11,10 +11,10 @@ const json = name => JSON.parse(load("patches/" + name + ".json"));
 const en = json("english-v12-save-fixes"), es = json("spanish-v12-save-fixes");
 const more = json("additional-v12-qol");
 const variants = [
-  ["English", "16777216:847DA691", "16777216:9D8122BB"],
-  ["Spanish", "16777216:8EC990ED", "16777216:074A2A7F"],
-  ["Korean", "17825792:9526CB68", "17825792:3F0E8BCE"],
-  ["Chinese", "33554432:F594C1EE", "33554432:455E0342"]
+  ["English", "16777216:847DA691", "16777216:D0A02528"],
+  ["Spanish", "16777216:8EC990ED", "16777216:AFC5A4C8"],
+  ["Korean", "17825792:9526CB68", "17825792:1E766550"],
+  ["Chinese", "33554432:F594C1EE", "33554432:49D3C3EE"]
 ];
 const page = load("index.html").toString();
 for (const [lang, source, target] of variants) {

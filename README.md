@@ -24,6 +24,16 @@
 
 > These are my quality-of-life (QoL) patches for the official English, Spanish, Korean and Simplified Chinese versions of Jessie & James Edition.
 
+## New: Play as Jessie (23 December 2026)
+
+I've added Jessie as an alternate playable character in all four QoL patches for the official v1.2 releases! When starting a new game, you'll be asked who you want to play as after the Hard Mode question. James is still the default. Choosing Jessie changes the player sprite, names, dialogue, text colours and Wobbuffet's lines, and gives her her own battle backsprite. The choice is locked for that save.
+
+Please note that this has not been tested end to end, so some peculiarities may remain. Please let me know how you go either way! [Report a bug or leave feedback](https://tally.so/r/M1N2oE).
+
+I've also redrawn the PokéRail station signs in English, Korean and Simplified Chinese to match the localised town names. The Spanish signs are unchanged.
+
+To try Jessie, apply the new patch to the matching updated official v1.2 ROM below and start a new game. Back up your existing ROM and save first. The older v1.1 and first (uncorrected) v1.2 QoL patches do not include Jessie. The previous four-language patches are [still available here](https://github.com/xbaconator9000x/Unofficial-Jessie-James-Edition-English-Translation/tree/0744a7e3700b9d3ac8894f0664e74638d657591c/site/patches).
+
 ## Releases
 
 The first v1.2 builds didn't save properly. I found the cause and sent the fix to MrNightology, who added it to all four official downloads. The current patches are for those updated ROMs. If your v1.2 CRC32 doesn't match, get a fresh copy from the official release.
@@ -34,6 +44,8 @@ The first v1.2 builds didn't save properly. I found the cause and sent the fix t
 | Español | `Team Rocket Jessie&James FINAL v1.2.gba` (CRC32 `8EC990ED`) | [Download](site/patches/Jessie_James_Spanish_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish) |
 | 한국어 | `Team_Rocket_JessieJames_v1.2_한국어.gba` (CRC32 `9526CB68`) | [Download](site/patches/Jessie_James_Korean_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#korean) |
 | 简体中文 | `Team_Rocket_Jessie_James_v1_2_简体中文.gba` (CRC32 `F594C1EE`) | [Download](site/patches/Jessie_James_Chinese_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#chinese) |
+
+The new Jessie update output CRC32s are `D0A02528` (English), `AFC5A4C8` (Spanish), `1E766550` (Korean) and `49D3C3EE` (Simplified Chinese).
 
 <details>
 <summary>Older English and Spanish patches</summary>
@@ -68,7 +80,7 @@ Si prefieres jugar a la versión original en español, he preparado un parche co
 
 **Otras mejoras incluidas** -- Modos de combate Clásico y Moderno (con división físico/especial, habilidades actualizadas y MT reutilizables en Moderno), EXP. ALL opcional, estadísticas de naturaleza diferenciadas por colores, información de movimientos al pulsar L e indicadores de efectividad, Mentas de Naturaleza, Chapas Plateadas y Doradas, bayas que reducen los EV, los seis objetos Power para entrenar EV, lectores de EV e IV en la base del Team Rocket, mayor capacidad de la Mochila y precios de hasta cinco cifras.
 
-La versión para la v1.2 oficial incluye todas las mejoras del parche inglés. También corrige el modo difícil y la opción de combate Moderno en español.
+La versión para la v1.2 oficial incluye todas las mejoras del parche inglés. Ahora puedes elegir a Jessie o James al iniciar una partida nueva, después de la pregunta sobre el modo difícil. Es una función experimental; todavía no se ha probado de principio a fin. También corrige el modo difícil y la opción de combate Moderno en español.
 
 Utiliza la ROM oficial en español `Team Rocket Jessie&James FINAL v1.2.gba` (CRC32 `8EC990ED`). Selecciónala en el [parcheador en español](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#spanish), aplica el parche y descarga la ROM. Si prefieres hacerlo de forma manual, usa el [parche BPS en español](site/patches/Jessie_James_Spanish_QoL_v1.2.bps).
 
@@ -76,7 +88,7 @@ La v1.2 oficial ya incluye la corrección del guardado. Si vienes de la v1.1, us
 
 ## 한국어 + QoL
 
-공식 한국어판에 편의 기능을 추가한 패치입니다. 원본 이야기와 대사는 그대로입니다.
+공식 한국어판에 편의 기능을 추가한 패치입니다. 새 게임에서 하드 모드 선택 후 제시와 제임스 중에서 선택할 수 있습니다. 실험적인 기능이며 전체 게임 플레이 검증은 아직 완료되지 않았습니다.
 
 **선택형 하드 모드** -- 트레이너 AI를 개선하고 포켓몬과 기술 구성을 조정했습니다. 레벨을 올리거나 플레이에 제한을 두지는 않았습니다.
 
@@ -90,7 +102,7 @@ v1.1에서 가져오는 세이브는 변환해야 합니다. [jj_save_convert.py
 
 ## 简体中文 + QoL
 
-这个补丁为官方简体中文版加入便利功能，保留原版剧情和对话。
+这个补丁为官方简体中文版加入便利功能。开始新游戏时，在困难模式选项之后可以选择武藏或小次郎。此功能尚未完成全流程测试。
 
 **可选困难模式** -- 改进了训练家 AI，调整了队伍和招式，不靠提高等级或限制玩家来增加难度。
 
@@ -104,7 +116,7 @@ v1.1에서 가져오는 세이브는 변환해야 합니다. [jj_save_convert.py
 
 ## What is Jessie & James Edition?
 
-*Pokémon Team Rocket: Jessie & James Edition* is an original FireRed-based game by MrNightology, first released in Spanish. You play as James alongside Jessie and Meowth.
+*Pokémon Team Rocket: Jessie & James Edition* is an original FireRed-based game by MrNightology, first released in Spanish. In the original game, you play as James alongside Jessie and Meowth. My latest QoL patches also let you play as Jessie.
 
 After another failed attempt to steal Pikachu, a Delibird arrives with a message from Giovanni. The trio return to Kanto to carry out Team Rocket missions. Expect to steal Pokémon and items, investigate places and get in other people's way. I won't spoil the missions themselves.
 
@@ -189,6 +201,13 @@ If you find something, [submit a private bug report](https://tally.so/r/M1N2oE).
 No sign-in or personal details needed. Reports and attachments aren't public. Please don't upload ROMs or patches.
 
 ## Changelog
+
+### Jessie update -- 23 December 2026
+
+- Alternate playable Jessie, selected when starting a new game, across all four official v1.2 editions.
+- Jessie-specific battle backsprite, player graphics, dialogue, names, text colours and Wobbuffet lines.
+- Localised PokéRail station signs for English, Korean and Simplified Chinese.
+- Experimental character option: full campaign playthroughs are still untested.
 
 ### QoL v1.04 -- 28 November 2026
 

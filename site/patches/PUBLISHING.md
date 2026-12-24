@@ -8,7 +8,7 @@ The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `s
 
 | Edition | Required base CRC32 | Jessie update output CRC32 |
 | --- | --- | --- |
-| English | 847DA691 | D0A02528 |
+| English | 847DA691 | 0335510A |
 | Spanish | 8EC990ED | AFC5A4C8 |
 | Korean | 9526CB68 | 1E766550 |
 | Simplified Chinese | F594C1EE | 49D3C3EE |

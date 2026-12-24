@@ -11,6 +11,8 @@ export function selectEnglishRoute(v11, v12, key, mode = "qol") {
     return {edition: "1.2", label: "Official English v1.2", route: edge ? [edge] : null,
       target: edge?.to, output: edge?.output, qol: mode === "qol"};
   }
+  const upgrade = v12.patches.find(edge => edge.id === "qol-upgrade" && edge.from === key);
+  if (upgrade) return {edition: "1.2-upgrade", label: "English v1.2 QoL (previous build)", route: [upgrade], target: upgrade.to, output: upgrade.output, qol: true};
   const fixed = v12.patches.find(edge => edge.to === key);
   if (fixed) {
     return {edition: "1.2-fixed", label: fixed.id === "qol"
@@ -40,6 +42,7 @@ function initEnglishPatcher() {
   const log = $("patch-log"), status = $("patch-status"), info = $("rom-info"), copy = $("copy-report");
   const options = $("mode-options"), mode = $("mode");
   let v11, v12, selected = null, busy = false, report = [];
+  const romSha = key => v12.romSha256?.[key] || v11.romSha256?.[key];
   const selection = () => selected && selectEnglishRoute(v11, v12, selected.key, mode.value);
   function note(message) { report.push(message); log.textContent = report.join("\n"); }
   function reset() { report = []; log.textContent = ""; status.textContent = ""; }
@@ -93,8 +96,8 @@ function initEnglishPatcher() {
       status.textContent = "Already up to date";
       note("No patch required.");
     } else {
-      status.textContent = result.edition === "1.2-official" ? "Official English v1.2 detected. Ready to apply QoL." : result.edition === "1.2" ? "Official English v1.2 detected. Choose what to install." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
-      note("Patch: " + (result.edition === "1.2-official" ? "QoL for official v1.2" : result.edition === "1.2" ? (result.qol ? "QoL + save fix" : "Save fix only") :
+      status.textContent = result.edition === "1.2-upgrade" ? "Earlier English v1.2 QoL detected. Ready to update." : result.edition === "1.2-official" ? "Official English v1.2 detected. Ready to apply QoL." : result.edition === "1.2" ? "Official English v1.2 detected. Choose what to install." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
+      note("Patch: " + (result.edition === "1.2-upgrade" ? "QoL update for previous v1.2 build" : result.edition === "1.2-official" ? "QoL for official v1.2" : result.edition === "1.2" ? (result.qol ? "QoL + save fix" : "Save fix only") :
         result.route.map(edge => "v" + edge.version).join(" → ")));
     }
   }
@@ -109,7 +112,7 @@ function initEnglishPatcher() {
         status.textContent = "Checking ROM…";
         const bytes = new Uint8Array(await file.arrayBuffer());
         const key = identify(bytes);
-        if (v11.romSha256?.[key] && await digest(bytes) !== v11.romSha256[key])
+        if (romSha(key) && await digest(bytes) !== romSha(key))
           throw Error("ROM SHA-256 mismatch despite matching CRC32.");
         selected = {file, key};
       }
@@ -128,14 +131,14 @@ function initEnglishPatcher() {
     try {
       note("Input: " + selected.key);
       let bytes = new Uint8Array(await selected.file.arrayBuffer());
-      const sourceSha = v11.romSha256?.[selected.key];
+      const sourceSha = romSha(selected.key);
       if (identify(bytes) !== selected.key || (sourceSha && await digest(bytes) !== sourceSha))
         throw Error("ROM changed after checking.");
       const local = result.route.length === 1 ? manual.files[0] : null;
       for (const edge of result.route) {
         status.textContent = "Checking and applying patch…";
         bytes = applyBps(bytes, await readPatch(edge, local));
-        const targetSha = v11.romSha256?.[edge.to];
+        const targetSha = romSha(edge.to);
         if (targetSha && await digest(bytes) !== targetSha) throw Error("Output SHA-256 mismatch.");
         note("Verified output: " + edge.to);
       }

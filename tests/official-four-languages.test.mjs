@@ -11,7 +11,7 @@ const json = name => JSON.parse(load("patches/" + name + ".json"));
 const en = json("english-v12-save-fixes"), es = json("spanish-v12-save-fixes");
 const more = json("additional-v12-qol");
 const variants = [
-  ["English", "16777216:847DA691", "16777216:D0A02528"],
+  ["English", "16777216:847DA691", "16777216:0335510A"],
   ["Spanish", "16777216:8EC990ED", "16777216:AFC5A4C8"],
   ["Korean", "17825792:9526CB68", "17825792:1E766550"],
   ["Chinese", "33554432:F594C1EE", "33554432:49D3C3EE"]
@@ -39,6 +39,16 @@ for (const [lang, source, target] of variants) {
     assert.equal(selectOfficialV12(more,lang,target),null);
   }
 }
+// The previous same-version English QoL build has a checked incremental path.
+const priorEnglish = "16777216:D0A02528";
+const upgrade = en.patches.find(e => e.id === "qol-upgrade" && e.from === priorEnglish);
+assert.equal(upgrade.to, "16777216:0335510A");
+await checkPatch(load(upgrade.path), upgrade);
+assert.deepEqual(selectEnglishRoute(json("official-releases"), en, priorEnglish).route, [upgrade]);
+assert.equal(selectEnglishRoute(json("official-releases"), en, upgrade.to).route.length, 0);
+assert.equal(en.romSha256[priorEnglish], "ccf2963ef780274326ae4db1dd39c136139f69ed22ee02a8c2134d727bd4f1b7");
+assert.equal(en.romSha256[upgrade.to], "4295443c87694a1eb19ed0630af89ed9683fc90111f2e427e2591ce2010e041f");
+assert.throws(() => applyBps(new Uint8Array(16777216), load(upgrade.path)), /Wrong ROM checksum/);
 const source = Uint8Array.from([1,2,3]);
 const target = Uint8Array.from([3,2,1]);
 const int = i => {const b = Buffer.alloc(4); b.writeUInt32LE(i); return b;};

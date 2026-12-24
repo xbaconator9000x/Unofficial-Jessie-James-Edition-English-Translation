@@ -45,7 +45,7 @@ The first v1.2 builds didn't save properly. I found the cause and sent the fix t
 | 한국어 | `Team_Rocket_JessieJames_v1.2_한국어.gba` (CRC32 `9526CB68`) | [Download](site/patches/Jessie_James_Korean_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#korean) |
 | 简体中文 | `Team_Rocket_Jessie_James_v1_2_简体中文.gba` (CRC32 `F594C1EE`) | [Download](site/patches/Jessie_James_Chinese_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#chinese) |
 
-The new Jessie update output CRC32s are `D0A02528` (English), `AFC5A4C8` (Spanish), `1E766550` (Korean) and `49D3C3EE` (Simplified Chinese).
+The new Jessie update output CRC32s are `0335510A` (English), `AFC5A4C8` (Spanish), `1E766550` (Korean) and `49D3C3EE` (Simplified Chinese).
 
 <details>
 <summary>Older English and Spanish patches</summary>

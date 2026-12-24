@@ -26,15 +26,32 @@
       "id": "qol",
       "path": "patches/Jessie_James_English_QoL_v1.2.bps",
       "from": "16777216:847DA691",
-      "to": "16777216:D0A02528",
+      "to": "16777216:0335510A",
       "bytes": 1000400,
-      "crc": "CC335E68",
-      "sha256": "7414a9d25f032dbf8814f46c0d965a47cec770ffa2565f388f6313cdbb124703",
+      "crc": "30172B67",
+      "sha256": "1fde46eb0f71a9296b77e31b1952a6605ac619e6c62577a4b2e02d26f133765c",
       "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
       "version": "1.2",
       "officialRom": "Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba",
       "download": "Jessie_James_English_QoL_v1.2.bps"
+    },
+    {
+      "id": "qol-upgrade",
+      "path": "patches/Jessie_James_English_QoL_v1.2_D0A02528_to_0335510A.bps",
+      "from": "16777216:D0A02528",
+      "to": "16777216:0335510A",
+      "bytes": 37,
+      "crc": "AC80BC64",
+      "sha256": "a33111005dcf72b1682f1758ff21bcf5155781d2676d0bd65de1e9a55141d044",
+      "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
+      "version": "1.2",
+      "download": "Jessie_James_English_QoL_v1.2_D0A02528_to_0335510A.bps"
     }
   ],
-  "officialBase": "16777216:847DA691"
+  "officialBase": "16777216:847DA691",
+  "romSha256": {
+    "16777216:847DA691": "d745195c7cd74cee02950d052bae86a7d2b5c80122a2f8d75739275744c1d07b",
+    "16777216:D0A02528": "ccf2963ef780274326ae4db1dd39c136139f69ed22ee02a8c2134d727bd4f1b7",
+    "16777216:0335510A": "4295443c87694a1eb19ed0630af89ed9683fc90111f2e427e2591ce2010e041f"
+  }
 }

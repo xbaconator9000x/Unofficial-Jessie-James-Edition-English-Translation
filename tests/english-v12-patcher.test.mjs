@@ -9,23 +9,20 @@ const load = path => readFileSync(new URL(path, site));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const manifest = JSON.parse(load("patches/english-v12-save-fixes.json"));
 assert.equal(manifest.base, "16777216:89DA40B6");
-assert.deepEqual(manifest.patches.filter(e => e.from === manifest.base).map(e => [e.id, e.to]), [
-  ["save", "16777216:847DA691"], ["qol", "16777216:9D8122BB"]
-]);
 const official = JSON.parse(load("patches/official-releases.json"));
-assert.equal(selectEnglishRoute(official, manifest, manifest.base).target, manifest.patches[1].to);
-assert.equal(selectEnglishRoute(official, manifest, manifest.base, "unknown").route, null);
-for (const edge of manifest.patches.filter(e => e.from === manifest.base)) {
-  const bytes = load(edge.path);
-  await checkPatch(bytes, edge);
-  assert.equal(selectEnglishRoute(official, manifest, manifest.base, edge.id).target, edge.to);
-  assert.equal(selectEnglishRoute(official, manifest, edge.to).edition, edge.to === manifest.officialBase ? "1.2-official" : "1.2-fixed");
-  await assert.rejects(checkPatch(bytes, {...edge, sha256: "0".repeat(64)}), /SHA-256 mismatch/);
-  await assert.rejects(checkPatch(bytes, {...edge, from: "16777216:9ED6BE84"}), /does not match/);
-  assert.throws(() => applyBps(new Uint8Array(16777216), bytes), /Wrong ROM checksum/);
+const full = manifest.patches.find(e=>e.from===manifest.officialBase && e.id==="qol");
+const first = manifest.patches.find(e=>e.from===manifest.base && e.id==="qol");
+assert.equal(full.to,"16777216:24F8715A");
+assert.deepEqual(manifest.patches.filter(e=>e.from===manifest.base),[first]);
+assert.equal(first.to,full.to);
+assert.deepEqual(selectEnglishRoute(official,manifest,manifest.base).route,[first]);
+assert.equal(selectEnglishRoute(official,manifest,manifest.base,"save").route,null);
+for(const edge of manifest.patches) {
+  const bytes=load(edge.path);
+  await checkPatch(bytes,edge);
+  await assert.rejects(checkPatch(bytes,{...edge,sha256:"0".repeat(64)}),/SHA-256 mismatch/);
+  assert.throws(()=>applyBps(new Uint8Array(16777216),bytes),/Wrong ROM checksum/);
 }
-assert.equal(manifest.patches[0].bytes, 53);
-assert.notEqual(manifest.patches[0].output, manifest.patches[1].output);
 for (const key of Object.keys(official.versions)) {
   const pick = selectEnglishRoute(official, manifest, key, "save");
   assert.equal(pick.edition, "1.1");
@@ -47,8 +44,10 @@ function fixture(id, output, input = source) {
   return [{id, path: "patches/"+id+".bps", from: identify(input), to: identify(target),
     crc: hex(crc), bytes: patch.length, sha256: sha(patch), output: id+".gba"}, patch];
 }
-const [save, saveBps] = fixture("save", [4, 5, 6]);
-const [qol, qolBps] = fixture("qol", [3, 2, 1]);
+const [firstFixture, firstBps] = fixture("first", [3,2,1]);firstFixture.id="qol";firstFixture.output="qol.gba";
+const fixedSource = Buffer.from([4,5,6]);
+const [qol, qolBps] = fixture("qol", [3, 2, 1],fixedSource);
+const [upgrade, upgradeBps] = fixture("upgrade", [3,2,1],Buffer.from([9,9,9]));upgrade.id="qol-upgrade";upgrade.output=qol.output;
 const oldSource = Buffer.from([1, 1, 1]);
 const oldTarget = Buffer.from([1, 1, 2]);
 const [oldEdge, oldBps] = fixture("old", oldTarget, oldSource);
@@ -71,8 +70,8 @@ for (const patchBase of [undefined, "launcher-patches/"]) {
   globalThis.fetch = async path => {
     requests.push(path);
     if (path.endsWith("official-releases.json")) return {ok:true, json:async()=>old};
-    if (path.endsWith(".json")) return {ok:true, json:async()=>({base:identify(source), patches:[save,qol]})};
-    const bytes = path.includes("/save.bps") ? saveBps : path.includes("/old.bps") ? oldBps : qolBps;
+    if (path.endsWith(".json")) return {ok:true, json:async()=>({base:identify(source), officialBase:identify(fixedSource), patches:[firstFixture,qol,upgrade]})};
+    const bytes = path.includes("/first.bps") ? firstBps : path.includes("/old.bps") ? oldBps :  path.includes("/upgrade.bps") ? upgradeBps : qolBps;
     return {ok:true, arrayBuffer:async()=>Uint8Array.from(bytes).buffer};
   };
   const timer = globalThis.setTimeout;
@@ -84,29 +83,30 @@ for (const patchBase of [undefined, "launcher-patches/"]) {
     const choose = async bytes => {rom.files = [new Blob([bytes])]; await rom.change();};
     await choose(oldSource);
     assert.match(status.textContent, /Compatible ROM/);
-    assert.equal(get("mode-options").hidden, true);
     await run.click();
     assert.deepEqual(picked, ["Jessie-James-Official-English-QoL-v1.04.gba"]);
     assert.ok(requests.at(-1).startsWith((patchBase || "patches/") + "old.bps?sha="));
     await choose(source);
-    assert.match(status.textContent, /v1.2 detected/);
-    assert.equal(get("mode-options").hidden, false);
-    assert.equal(mode.value, "qol");
+    assert.match(status.textContent, /First English v1.2 release detected/);
+    assert.equal(get("patch-download").disabled,false);
+    const beforeRun = requests.length;
     await run.click();
     assert.equal(picked.at(-1), "qol.gba");
-    mode.value = "save";
-    mode.change();
-    await run.click();
-    assert.equal(picked.at(-1), "save.gba");
-    assert.ok(requests.at(-1).startsWith((patchBase || "patches/") + "save.bps?sha="));
+    assert.equal(requests.length,beforeRun+1);
+    assert.ok(requests[beforeRun].includes("/first.bps"));
     await get("patch-download").click();
-    assert.equal(picked.at(-1), "save.bps");
-    for (const output of [[4,5,6], [3,2,1]]) {
-      await choose(Uint8Array.from(output));
-      assert.equal(run.disabled, true);
-      assert.equal(get("mode-options").hidden, true);
-      assert.match(status.textContent, /Already fixed/);
-    }
+    assert.equal(picked.at(-1), "first.bps");
+    await choose(fixedSource);
+    assert.equal(run.disabled,false);
+    await run.click();assert.equal(picked.at(-1),"qol.gba");
+    await choose(Uint8Array.from([9,9,9]));
+    assert.match(status.textContent,/Ready to update/);
+    assert.equal(run.disabled,false);
+    await run.click();assert.equal(picked.at(-1),"qol.gba");
+    assert.ok(requests.at(-1).includes("/upgrade.bps"));
+    await choose(Uint8Array.from([3,2,1]));
+    assert.equal(run.disabled,true);
+    assert.match(status.textContent,/Already up to date/);
     await choose(oldTarget);
     assert.match(status.textContent, /Already up to date/);
     assert.equal(run.disabled, true);
@@ -114,10 +114,10 @@ for (const patchBase of [undefined, "launcher-patches/"]) {
     assert.equal(run.disabled, true);
     assert.match(status.textContent, /Incompatible ROM/);
     await run.click();
-    assert.equal(picked.length, 4);
+    assert.equal(picked.length, 5);
   } finally {
     globalThis.setTimeout = timer;
     delete globalThis.document;
   }
 }
-console.log("PASS: shared English launcher detects both versions, applies all three choices, and refuses unknown or already-patched ROMs");
+console.log("PASS: shared English launcher detects both versions, applies direct first-release Jessie, direct Jessie, legacy upgrade and old v1.1, and refuses unknown or already-patched ROMs");

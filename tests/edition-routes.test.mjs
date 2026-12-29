@@ -53,7 +53,7 @@ assert.deepEqual([...gallery.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]),["eng
 assert.equal([...nav.matchAll(/href="#([^"]+)"/g)].length,8);
 console.log("Four independent QoL routes, navigation order and separate controls passed");
 
-assert.ok(html.includes("Older QoL patch + save fix"));
+assert.ok(!html.includes('id="official-mode-options"'));
 assert.ok(html.includes("Parche QoL anterior + corrección del guardado"));
 assert.ok(html.includes("QoL for official English v1.2"));
 assert.ok(html.includes("QoL para la v1.2 oficial en español"));

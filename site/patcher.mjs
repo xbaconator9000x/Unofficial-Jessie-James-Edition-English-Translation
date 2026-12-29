@@ -2,22 +2,19 @@ import {identify, findRoute, validateEdge, applyBps} from "./bps.mjs";
 import {trackPatcherEvent, PATCH_EVENTS} from "./patch-events.mjs";
 
 export function selectEnglishRoute(v11, v12, key, mode = "qol") {
+  const latest = v12.patches.find(edge => edge.id === "qol" && edge.from === v12.officialBase);
   if (v12.officialBase && key === v12.officialBase) {
-    const edge = v12.patches.find(edge => edge.id === "qol" && edge.from === key);
-    return {edition: "1.2-official", label: "Official English v1.2", route: edge ? [edge] : null, target: edge?.to, output: edge?.output, qol: true};
+    return {edition: "1.2-official", label: "Official English v1.2", route: latest ? [latest] : null, target: latest?.to, output: latest?.output, qol: true};
   }
   if (key === v12.base) {
-    const edge = v12.patches.find(edge => edge.id === mode && edge.from === key);
-    return {edition: "1.2", label: "Official English v1.2", route: edge ? [edge] : null,
-      target: edge?.to, output: edge?.output, qol: mode === "qol"};
+    const direct = v12.patches.find(edge => edge.id === "qol" && edge.from === key && edge.to === latest?.to);
+    return {edition: "1.2", label: "Official English v1.2 (first release)",
+      route: mode === "qol" && direct ? [direct] : null, target: direct?.to, output: direct?.output, qol: true};
   }
-  const upgrade = v12.patches.find(edge => edge.id === "qol-upgrade" && edge.from === key);
-  if (upgrade) return {edition: "1.2-upgrade", label: "English v1.2 QoL (previous build)", route: [upgrade], target: upgrade.to, output: upgrade.output, qol: true};
-  const fixed = v12.patches.find(edge => edge.to === key);
-  if (fixed) {
-    return {edition: "1.2-fixed", label: fixed.id === "qol"
-      ? "English v1.2 with QoL and save fix" : "English v1.2 with save fix", route: []};
-  }
+  if (latest && key === latest.to)
+    return {edition: "1.2-current", label: "English v1.2 with Jessie and QoL", route: [], target: latest.to, output: latest.output, qol: true};
+  const upgrades = latest ? findRoute(v12.patches.filter(edge => edge.id === "qol-upgrade"), key, latest.to) : null;
+  if (upgrades?.length) return {edition: "1.2-upgrade", label: "English v1.2 QoL (previous build)", route: upgrades, target: latest.to, output: latest.output, qol: true};
   return {edition: "1.1", label: v11.versions[key] || "Unrecognised ROM",
     route: findRoute(v11.patches, key, v11.target), target: v11.target,
     output: "Jessie-James-Official-English-QoL-v" + v11.latest + ".gba", qol: true};
@@ -40,10 +37,9 @@ function initEnglishPatcher() {
   const hostedPath = path => path.replace(/^patches\//, document.body.dataset.patchBase || "patches/");
   const rom = $("rom-file"), manual = $("patch-file"), run = $("patch-run"), dl = $("patch-download");
   const log = $("patch-log"), status = $("patch-status"), info = $("rom-info"), copy = $("copy-report");
-  const options = $("mode-options"), mode = $("mode");
   let v11, v12, selected = null, busy = false, report = [];
   const romSha = key => v12.romSha256?.[key] || v11.romSha256?.[key];
-  const selection = () => selected && selectEnglishRoute(v11, v12, selected.key, mode.value);
+  const selection = () => selected && selectEnglishRoute(v11, v12, selected.key);
   function note(message) { report.push(message); log.textContent = report.join("\n"); }
   function reset() { report = []; log.textContent = ""; status.textContent = ""; }
   function error(e) { status.textContent = "Unable to patch"; note(String(e.message || e)); }
@@ -71,8 +67,6 @@ function initEnglishPatcher() {
     const route = selection();
     const ready = !downloadsSuspended && !busy && !!v11 && !!v12;
     rom.disabled = !ready;
-    options.hidden = route?.edition !== "1.2";
-    mode.disabled = !ready || options.hidden;
     manual.disabled = !ready || route?.route?.length !== 1;
     run.disabled = !ready || !route?.route?.length;
     dl.disabled = !ready || route?.route?.length !== 1;
@@ -89,21 +83,19 @@ function initEnglishPatcher() {
     if (result.route === null) {
       status.textContent = "Incompatible ROM";
       note("Use an official English v1.1 or v1.2 ROM, or a supported earlier English QoL build. Use the Español patcher for a Spanish ROM.");
-    } else if (result.edition === "1.2-fixed") {
-      status.textContent = "Already fixed";
-      note("No patch required. To switch options, choose the original unpatched English v1.2 ROM.");
     } else if (!result.route.length) {
       status.textContent = "Already up to date";
       note("No patch required.");
     } else {
-      status.textContent = result.edition === "1.2-upgrade" ? "Earlier English v1.2 QoL detected. Ready to update." : result.edition === "1.2-official" ? "Official English v1.2 detected. Ready to apply QoL." : result.edition === "1.2" ? "Official English v1.2 detected. Choose what to install." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
-      note("Patch: " + (result.edition === "1.2-upgrade" ? "QoL update for previous v1.2 build" : result.edition === "1.2-official" ? "QoL for official v1.2" : result.edition === "1.2" ? (result.qol ? "QoL + save fix" : "Save fix only") :
+      status.textContent = result.edition === "1.2-upgrade" ? "Earlier English v1.2 QoL detected. Ready to update." : result.edition === "1.2-official" ? "Official English v1.2 detected. Ready to apply QoL and Jessie." : result.edition === "1.2" ? "First English v1.2 release detected. Ready to apply QoL and Jessie, including the save fix." : "Compatible ROM. Ready to apply QoL v" + v11.latest + ".";
+      note("Patch: " + (result.edition === "1.2-upgrade" ? "QoL and Jessie update for previous v1.2 build" : result.edition === "1.2-official" ? "QoL + Jessie for official v1.2" : result.edition === "1.2" ? "Latest QoL + Jessie (including save fix)" :
         result.route.map(edge => "v" + edge.version).join(" → ")));
+      if (result.edition === "1.1") note("This is the legacy v1.1 QoL route, without Jessie. The separate v1.1 to Jessie upgrade changes the save layout.");
     }
   }
   async function check() {
     if (downloadsSuspended || busy || !v11 || !v12) return;
-    reset(); selected = null; mode.value = "qol"; manual.value = "";
+    reset(); selected = null; manual.value = "";
     busy = true; refresh();
     try {
       const file = rom.files[0];
@@ -123,7 +115,6 @@ function initEnglishPatcher() {
     } finally { busy = false; refresh(); }
   }
   rom.addEventListener("change", check);
-  mode.addEventListener("change", () => { manual.value = ""; reset(); describe(); refresh(); });
   run.addEventListener("click", async () => {
     const result = selection();
     if (downloadsSuspended || busy || !result?.route?.length) return;

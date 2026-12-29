@@ -11,7 +11,7 @@ const json = name => JSON.parse(load("patches/" + name + ".json"));
 const en = json("english-v12-save-fixes"), es = json("spanish-v12-save-fixes");
 const more = json("additional-v12-qol");
 const variants = [
-  ["English", "16777216:847DA691", "16777216:0335510A"],
+  ["English", "16777216:847DA691", "16777216:24F8715A"],
   ["Spanish", "16777216:8EC990ED", "16777216:AFC5A4C8"],
   ["Korean", "17825792:9526CB68", "17825792:1E766550"],
   ["Chinese", "33554432:F594C1EE", "33554432:49D3C3EE"]
@@ -39,16 +39,37 @@ for (const [lang, source, target] of variants) {
     assert.equal(selectOfficialV12(more,lang,target),null);
   }
 }
-// The previous same-version English QoL build has a checked incremental path.
-const priorEnglish = "16777216:D0A02528";
-const upgrade = en.patches.find(e => e.id === "qol-upgrade" && e.from === priorEnglish);
-assert.equal(upgrade.to, "16777216:0335510A");
-await checkPatch(load(upgrade.path), upgrade);
-assert.deepEqual(selectEnglishRoute(json("official-releases"), en, priorEnglish).route, [upgrade]);
-assert.equal(selectEnglishRoute(json("official-releases"), en, upgrade.to).route.length, 0);
+// Every earlier English v1.2 QoL route reaches the same corrected build.
+const official = json("official-releases");
+const current = "16777216:24F8715A", previous = "16777216:0335510A", legacy = "16777216:9D8122BB", priorEnglish = "16777216:D0A02528";
+const full = en.patches.find(e=>e.from===en.officialBase&&e.id==="qol");
+const first = en.patches.find(e=>e.id==="qol"&&e.from===en.base);
+const intermediate = en.patches.find(e=>e.id==="qol-upgrade"&&e.from==="16777216:8F8AE9FA");
+const correction = en.patches.find(e=>e.id==="qol-upgrade"&&e.from===previous);
+const legacyUpgrade = en.patches.find(e=>e.id==="qol-upgrade"&&e.from===legacy);
+const priorUpgrade = en.patches.find(e=>e.id==="qol-upgrade"&&e.from===priorEnglish);
+for(const edge of en.patches) await checkPatch(load(edge.path),edge);
+assert.equal(full.to,current);
+assert.deepEqual(selectEnglishRoute(official,en,en.base).route,[first]);
+assert.deepEqual(selectEnglishRoute(official,en,en.base,"save").route,null);
+assert.deepEqual(selectEnglishRoute(official,en,en.officialBase).route,[full]);
+assert.deepEqual(selectEnglishRoute(official,en,legacy).route,[legacyUpgrade]);
+assert.deepEqual(selectEnglishRoute(official,en,priorEnglish).route,[priorUpgrade,correction]);
+assert.deepEqual(selectEnglishRoute(official,en,previous).route,[correction]);
+assert.equal(selectEnglishRoute(official,en,current).route.length,0);
+assert.equal(selectEnglishRoute(official,en,"16777216:9ED6BE84").target,official.target);
 assert.equal(en.romSha256[priorEnglish], "ccf2963ef780274326ae4db1dd39c136139f69ed22ee02a8c2134d727bd4f1b7");
-assert.equal(en.romSha256[upgrade.to], "4295443c87694a1eb19ed0630af89ed9683fc90111f2e427e2591ce2010e041f");
-assert.throws(() => applyBps(new Uint8Array(16777216), load(upgrade.path)), /Wrong ROM checksum/);
+assert.equal(en.romSha256[previous], "4295443c87694a1eb19ed0630af89ed9683fc90111f2e427e2591ce2010e041f");
+assert.equal(en.romSha256[current], "f2c27234123ff9fb1902cc304153a08cedad8422b54aa75e1eb128df13395cec");
+assert.equal(full.sha256,"1cd3dae6aa890db6139c8a0f678162220496527325a9f53db4ff45cd9829a99a");
+assert.equal(full.bytes,1000386);
+assert.deepEqual(selectEnglishRoute(official,en,intermediate.from).route,[intermediate]);
+assert.throws(()=>applyBps(new Uint8Array(16777216),load(priorUpgrade.path)),/Wrong ROM checksum/);
+// The explicitly selected migration stays separate from v1.1's default route.
+const v11Page=load("patches/Jessie_James_English_v1.1_to_Playable_Jessie.html").toString();
+const explicit=Buffer.from(v11Page.match(/<script id="patch" type="application\/octet-stream">([^<]+)<\/script>/)[1],"base64");
+await checkPatch(explicit,{from:"16777216:9ED6BE84",to:current,bytes:809902,crc:"C2A4BA50",sha256:"0249d274a86d0aee0349544903842b345592ec3f5d004afd176e59fcd9c6c561"});
+assert.match(v11Page,/Use the separate save converter for v1.1 saves/);
 const source = Uint8Array.from([1,2,3]);
 const target = Uint8Array.from([3,2,1]);
 const int = i => {const b = Buffer.alloc(4); b.writeUInt32LE(i); return b;};

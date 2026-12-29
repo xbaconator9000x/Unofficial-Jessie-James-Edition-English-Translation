@@ -4,11 +4,11 @@ The two independent QoL release manifests are `official-releases.json` and `span
 
 ## Current official v1.2 Jessie update (23 December 2026)
 
-The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `spanish-v12-save-fixes.json` and `additional-v12-qol.json`. Only the following updated official v1.2 inputs receive the Jessie character option; the historical v1.1 and pre-save-fix v1.2 routes remain unchanged.
+The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `spanish-v12-save-fixes.json` and `additional-v12-qol.json`. The following updated official v1.2 inputs receive the Jessie character option. English also accepts the first official v1.2 (89DA40B6) via a single full QoL patch including the reviewed save fix, and earlier English v1.2 QoL builds through checked incremental patches. The historical v1.1 default and all non-English routes remain unchanged.
 
 | Edition | Required base CRC32 | Jessie update output CRC32 |
 | --- | --- | --- |
-| English | 847DA691 | 0335510A |
+| English | 847DA691 | 24F8715A |
 | Spanish | 8EC990ED | AFC5A4C8 |
 | Korean | 9526CB68 | 1E766550 |
 | Simplified Chinese | F594C1EE | 49D3C3EE |

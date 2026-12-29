@@ -20,9 +20,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=15">
   <script src="player.js?v=4" defer></script>
-  <script type="module" src="patcher.mjs?v=jj-v12-24f8715a"></script>
-  <script type="module" src="spanish-patcher.mjs?v=four-v12"></script>
-  <script type="module" src="v12-patcher.mjs"></script>
+  <script type="module" src="patcher.mjs?v=jj-v12-d7c09a78"></script>
+  <script type="module" src="spanish-patcher.mjs?v=jj-v12-5cfd4fea"></script>
+  <script type="module" src="v12-patcher.mjs?v=jj-v12-4lang"></script>
 </head>
 <body data-downloads-suspended="false">
   <a class="skip" href="#content">Skip to content</a>
@@ -249,7 +249,8 @@
           <div id="es-mode-options" hidden>
             <label for="es-mode"><strong>Elige qué quieres instalar en la v1.2</strong></label>
             <select id="es-mode" disabled>
-              <option value="qol">Parche QoL anterior + corrección del guardado</option>
+              <option value="qol">Último parche QoL + Jessie + corrección del guardado</option>
+              <option value="legacy">Parche QoL anterior + corrección del guardado</option>
               <option value="save">Solo la corrección del guardado</option>
             </select>
           </div>
@@ -262,7 +263,7 @@
           <p class="small"><a href="patches/Jessie_James_Spanish_QoL_v1.2.bps" download>Descargar el parche QoL v1.2 (BPS)</a></p>
           <noscript>Activa JavaScript para utilizar el parcheador local.</noscript>
           </div>
-          <p>Utiliza <code>Team Rocket Jessie&amp;James FINAL v1.2.gba</code> (CRC32 <code>8EC990ED</code>). La descarga oficial actual ya incluye la corrección del guardado. Puedes elegir a Jessie o James al iniciar una partida nueva, después de la pregunta sobre el modo difícil. Es una función experimental; todavía no se ha probado de principio a fin. Los parches antiguos no incluyen a Jessie.</p>
+          <p>Utiliza <code>Team Rocket Jessie&amp;James FINAL v1.2.gba</code> (CRC32 <code>8EC990ED</code>). La descarga oficial actual ya incluye la corrección del guardado. Puedes elegir a Jessie o James al iniciar una partida nueva, después de la pregunta sobre el modo difícil. Es una función experimental; todavía no se ha probado de principio a fin. Los parches antiguos no incluyen a Jessie. Si tienes la primera versión oficial (CRC32 <code>836E76CA</code>), puedes aplicar directamente el último parche, que incluye la corrección del guardado.</p>
           <p class="small">Si vienes de la v1.1, usa el <a href="#save-converter">conversor de partidas</a>.</p>
           <p>Este parche mantiene los diálogos originales de MrNightology en español y añade mis mejoras de calidad de vida y correcciones de errores. No es una nueva traducción.</p>
           <p><strong>Modo difícil opcional</strong> -- He escrito scripts propios para mejorar la IA de los entrenadores, he ampliado sus equipos y he dado más variedad a sus movimientos, sin subir los niveles ni imponer restricciones al jugador.</p>
@@ -272,7 +273,7 @@
         </div>
       </section>
 
-      <section class="window" id="korean" lang="ko" data-v12-language="Korean" data-bad-rom="이 ROM은 호환되지 않습니다. 아래 CRC32와 일치하는 공식 한국어 v1.2 ROM을 사용하세요." data-ok="패치가 완료되었습니다." data-failed="패치를 적용하지 못했습니다.">
+      <section class="window" id="korean" lang="ko" data-v12-language="Korean" data-current="이미 최신 버전입니다." data-bad-rom="이 ROM은 호환되지 않습니다. 아래 CRC32와 일치하는 공식 한국어 v1.2 ROM을 사용하세요." data-ok="패치가 완료되었습니다." data-failed="패치를 적용하지 못했습니다.">
         <h2>한국어 + QoL</h2>
         <div class="window-body">
           <p>공식 한국어판에 편의 기능을 추가한 패치입니다. 새 게임에서 하드 모드 선택 후 제시와 제임스 중에서 선택할 수 있습니다. 실험적인 기능이며 전체 게임 플레이 검증은 아직 완료되지 않았습니다.</p>
@@ -281,7 +282,7 @@
           <div class="patcher-controls">
             <label for="korean-rom"><strong>1. ROM 선택 (.gba)</strong></label>
             <input class="patch-input" id="korean-rom" type="file" accept=".gba,application/octet-stream" disabled>
-            <p><button class="menu-button" type="button" disabled>2. 패치 적용 및 ROM 다운로드</button> <a href="patches/Jessie_James_Korean_QoL_v1.2.bps" download>BPS 패치 다운로드</a></p>
+            <p><button class="menu-button" type="button" disabled>2. 패치 적용 및 ROM 다운로드</button> <a href="patches/Jessie_James_Korean_QoL_v1.2.bps" download>BPS 패치 다운로드</a> · <a href="patches/Jessie_James_Korean_QoL_v1.2_1E766550_to_D92E0E12.bps" download>이전 QoL 업데이트</a></p>
             <p role="status" aria-live="polite"></p>
           </div>
           <p><strong>선택형 하드 모드</strong> -- 트레이너 AI를 개선하고 포켓몬과 기술 구성을 조정했습니다. 레벨을 올리거나 플레이에 제한을 두지는 않았습니다.</p>
@@ -292,7 +293,7 @@
         </div>
       </section>
 
-      <section class="window" id="chinese" lang="zh-Hans" data-v12-language="Chinese" data-bad-rom="此 ROM 不兼容。请选择 CRC32 与下方一致的官方简体中文 v1.2 ROM。" data-ok="补丁已应用。" data-failed="无法应用补丁。">
+      <section class="window" id="chinese" lang="zh-Hans" data-v12-language="Chinese" data-current="已是最新版本。" data-bad-rom="此 ROM 不兼容。请选择 CRC32 与下方一致的官方简体中文 v1.2 ROM。" data-ok="补丁已应用。" data-failed="无法应用补丁。">
         <h2>简体中文 + QoL</h2>
         <div class="window-body">
           <p>这个补丁为官方简体中文版加入便利功能。开始新游戏时，在困难模式选项之后可以选择武藏或小次郎。此功能尚未完成全流程测试。</p>
@@ -301,7 +302,7 @@
           <div class="patcher-controls">
             <label for="chinese-rom"><strong>1. 选择 ROM (.gba)</strong></label>
             <input class="patch-input" id="chinese-rom" type="file" accept=".gba,application/octet-stream" disabled>
-            <p><button class="menu-button" type="button" disabled>2. 应用补丁并下载 ROM</button> <a href="patches/Jessie_James_Chinese_QoL_v1.2.bps" download>下载 BPS 补丁</a></p>
+            <p><button class="menu-button" type="button" disabled>2. 应用补丁并下载 ROM</button> <a href="patches/Jessie_James_Chinese_QoL_v1.2.bps" download>下载 BPS 补丁</a> · <a href="patches/Jessie_James_Chinese_QoL_v1.2_49D3C3EE_to_2FF50402.bps" download>旧版 QoL 更新</a></p>
             <p role="status" aria-live="polite"></p>
           </div>
           <p><strong>可选困难模式</strong> -- 改进了训练家 AI，调整了队伍和招式，不靠提高等级或限制玩家来增加难度。</p>

@@ -9,8 +9,12 @@ export function selectSpanishRoute(v11, v12, key, mode = "qol") {
     const edge = v12.patches.find(edge => edge.id === mode && edge.from === key);
     return {edition:"1.2", label:"Versión original en español v1.2", route:edge ? [edge] : null, target:edge?.to, output:edge?.output};
   }
+  const latest = v12.patches.find(edge => edge.id === "qol" && edge.from === v12.officialBase);
+  if (latest && key === latest.to) return {edition:"1.2-current",label:"Versión 1.2 con QoL y Jessie",route:[],target:latest.to,output:latest.output};
+  const upgrade = latest ? findRoute(v12.patches.filter(edge=>edge.id==="qol-upgrade"),key,latest.to) : null;
+  if (upgrade?.length) return {edition:"1.2-upgrade",label:"Versión anterior del parche QoL 1.2",route:upgrade,target:latest.to,output:latest.output};
   const fixed = v12.patches.find(edge => edge.to === key);
-  if (fixed) return {edition:"1.2-fixed", label:fixed.id === "qol" ? "Versión 1.2 con QoL y corrección del guardado" : "Versión 1.2 con el guardado corregido", route:[]};
+  if (fixed) return {edition:"1.2-fixed", label:(fixed.id === "qol" || fixed.id === "legacy") ? "Versión 1.2 con QoL y corrección del guardado" : "Versión 1.2 con el guardado corregido", route:[]};
   return {edition:"1.1", label:v11.versions[key] || "ROM no reconocida", route:findRoute(v11.patches,key,v11.target), target:v11.target, output:"Jessie-James-Espanol-QoL-v" + v11.latest + ".gba"};
 }
 
@@ -97,7 +101,7 @@ run.addEventListener("click",async () => {
       await verify(bytes,edge.to); note("Resultado verificado: " + edge.to);
     }
     save(bytes,pick.output);
-    if (pick.edition === "1.1" || mode.value === "qol") trackPatcherEvent(PATCH_EVENTS.spanishRom);
+    if (pick.edition === "1.1" || mode.value !== "save") trackPatcherEvent(PATCH_EVENTS.spanishRom);
     status.textContent = "Parche aplicado correctamente";
     note("Descarga iniciada. Conserva una copia de tu partida.");
   } catch(e) { fail(e); } finally { lock(false); }
@@ -107,7 +111,7 @@ download.addEventListener("click",async () => {
   reset(); lock(true);
   try {
     const pick = selection();
-    if (pick?.edition === "1.2-fixed" || (selected && pick?.route === null))
+    if (pick?.edition === "1.2-fixed" || pick?.edition === "1.2-current" || (selected && pick?.route === null))
       throw Error("Selecciona una ROM original compatible o descarga el BPS de la v1.2 desde los enlaces de abajo.");
     const edge = pick?.route?.length === 1 ? pick.route[0] : manifest.patches.find(x => x.from === "16777216:805E24CA" && x.to === manifest.target);
     if (!edge) throw Error("No hay un parche completo disponible.");

@@ -5,7 +5,7 @@ async function digest(bytes) {
 
 export function selectOfficialV12(manifest, language, key) {
   const edge = manifest.patches.find(entry => entry.download === `Jessie_James_${language}_QoL_v1.2.bps`);
-  return edge?.from === key ? edge : null;
+  return edge?.from === key ? edge : edge ? manifest.patches.find(entry=>entry.id==="qol-upgrade"&&entry.language===language&&entry.from===key&&entry.to===edge.to) || null : null;
 }
 
 async function init() {
@@ -34,7 +34,9 @@ async function init() {
             return;
           }
           const bytes = new Uint8Array(await file.arrayBuffer());
-          const edge = selectOfficialV12(manifest, language, identify(bytes));
+          const key=identify(bytes);
+          if(key===expected.to){status.textContent=section.dataset.current||section.dataset.ok;return;}
+          const edge = selectOfficialV12(manifest, language, key);
           if (!edge) {status.textContent = section.dataset.badRom; return;}
           const path = edge.path.replace(/^patches\//, document.body.dataset.patchBase || "patches/");
           const response = await fetch(path + "?sha=" + edge.sha256, {cache:"no-cache"});

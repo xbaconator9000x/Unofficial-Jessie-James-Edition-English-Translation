@@ -4,14 +4,14 @@ The two independent QoL release manifests are `official-releases.json` and `span
 
 ## Current official v1.2 Jessie update (23 December 2026)
 
-The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `spanish-v12-save-fixes.json` and `additional-v12-qol.json`. The following updated official v1.2 inputs receive the Jessie character option. English also accepts the first official v1.2 (89DA40B6) via a single full QoL patch including the reviewed save fix, and earlier English v1.2 QoL builds through checked incremental patches. The historical v1.1 default and all non-English routes remain unchanged.
+The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `spanish-v12-save-fixes.json` and `additional-v12-qol.json`. The following updated official v1.2 inputs receive the Jessie character option. English also accepts the first official v1.2 (89DA40B6) via a single full QoL patch including the reviewed save fix, and earlier English v1.2 QoL builds through checked incremental patches. The historical v1.1 defaults and explicit Spanish legacy route remain unchanged. All four languages can update the prior Jessie build directly; the first Spanish v1.2 release can also apply the latest complete patch with save fix.
 
 | Edition | Required base CRC32 | Jessie update output CRC32 |
 | --- | --- | --- |
-| English | 847DA691 | 24F8715A |
-| Spanish | 8EC990ED | AFC5A4C8 |
-| Korean | 9526CB68 | 1E766550 |
-| Simplified Chinese | F594C1EE | 49D3C3EE |
+| English | 847DA691 | D7C09A78 |
+| Spanish | 8EC990ED | 5CFD4FEA |
+| Korean | 9526CB68 | D92E0E12 |
+| Simplified Chinese | F594C1EE | 2FF50402 |
 
 The character option is experimental. The supplied patch bytes and manifests are verified; full campaign playthroughs have not been tested. Use a new game to select Jessie after the Hard Mode question. The v1.1 save converter is unchanged.
 

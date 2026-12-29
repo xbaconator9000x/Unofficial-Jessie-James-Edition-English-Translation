@@ -45,7 +45,7 @@ The first v1.2 builds didn't save properly. I found the cause and sent the fix t
 | 한국어 | `Team_Rocket_JessieJames_v1.2_한국어.gba` (CRC32 `9526CB68`) | [Download](site/patches/Jessie_James_Korean_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#korean) |
 | 简体中文 | `Team_Rocket_Jessie_James_v1_2_简体中文.gba` (CRC32 `F594C1EE`) | [Download](site/patches/Jessie_James_Chinese_QoL_v1.2.bps) | [Open](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#chinese) |
 
-The new Jessie update output CRC32s are `24F8715A` (English), `AFC5A4C8` (Spanish), `1E766550` (Korean) and `49D3C3EE` (Simplified Chinese).
+The current Jessie update output CRC32s are `D7C09A78` (English), `5CFD4FEA` (Spanish), `D92E0E12` (Korean) and `2FF50402` (Simplified Chinese). The web patchers accept the previous v1.2 Jessie releases for updating.
 
 <details>
 <summary>Older English and Spanish patches</summary>
@@ -60,7 +60,7 @@ The new Jessie update output CRC32s are `24F8715A` (English), `AFC5A4C8` (Spanis
 
 ## Official English + QoL
 
-Use the updated official English v1.2 ROM: `Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba` (CRC32 `847DA691`). Choose it in the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official), then patch and download. To patch manually, apply the [English BPS](site/patches/Jessie_James_English_QoL_v1.2.bps) to that same ROM. The official translation stays intact. The English update also fixes the Battle Mode and Rare Candy descriptions. If you previously patched the first v1.2 release to the older QoL build (`9D8122BB`), [use this upgrade](site/patches/Jessie_James_English_QoL_v1.2_9D8122BB_to_24F8715A.bps) or use the browser patcher. If you already have `0335510A`, [use this 138-byte update](site/patches/Jessie_James_English_QoL_v1.2_0335510A_to_24F8715A.bps). Start a new game to choose Jessie; your existing save is not edited by the patch.
+Use the updated official English v1.2 ROM: `Pokémon_Team_Rocket_Jessie__James_English_v1.2.gba` (CRC32 `847DA691`). Choose it in the [English browser patcher](https://xbaconator9000x.github.io/Unofficial-Jessie-James-Edition-English-Translation/#official), then patch and download. To patch manually, apply the [English BPS](site/patches/Jessie_James_English_QoL_v1.2.bps) to that same ROM. The official translation stays intact. The English update also fixes the Battle Mode and Rare Candy descriptions. If you have an earlier English QoL build (`9D8122BB`, `0335510A` or `8F8AE9FA`), select it in the browser patcher for the full checked update chain. If you have the previous `24F8715A` build, [use this update](site/patches/Jessie_James_English_QoL_v1.2_24F8715A_to_D7C09A78.bps) or the browser patcher. Start a new game to choose Jessie; your existing save is not edited by the patch.
 
 ## Convert a v1.1 save
 

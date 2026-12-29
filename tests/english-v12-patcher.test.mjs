@@ -12,7 +12,7 @@ assert.equal(manifest.base, "16777216:89DA40B6");
 const official = JSON.parse(load("patches/official-releases.json"));
 const full = manifest.patches.find(e=>e.from===manifest.officialBase && e.id==="qol");
 const first = manifest.patches.find(e=>e.from===manifest.base && e.id==="qol");
-assert.equal(full.to,"16777216:24F8715A");
+assert.equal(full.to,"16777216:D7C09A78");
 assert.deepEqual(manifest.patches.filter(e=>e.from===manifest.base),[first]);
 assert.equal(first.to,full.to);
 assert.deepEqual(selectEnglishRoute(official,manifest,manifest.base).route,[first]);

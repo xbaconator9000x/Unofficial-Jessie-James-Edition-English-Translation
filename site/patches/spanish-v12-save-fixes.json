@@ -13,7 +13,7 @@
       "version": "1.2"
     },
     {
-      "id": "qol",
+      "id": "legacy",
       "path": "patches/Jessie_James_Spanish_QoL_HARD_on_v1.2_save_fix.bps",
       "from": "16777216:836E76CA",
       "to": "16777216:4CF2873A",
@@ -28,14 +28,38 @@
       "id": "qol",
       "path": "patches/Jessie_James_Spanish_QoL_v1.2.bps",
       "from": "16777216:8EC990ED",
-      "to": "16777216:AFC5A4C8",
+      "to": "16777216:5CFD4FEA",
       "bytes": 659120,
-      "crc": "7212E7DF",
-      "sha256": "b11a70e69d1d67d05e8c3d73ee34b26b1a3f9ed11ed004312dfd3484864c38f8",
+      "crc": "A1E8E93B",
+      "sha256": "3462bff8ed84316d06a3d0451335fa3eb83f3cff732741e10a86cb5e49f53bc6",
       "output": "Jessie_James_Spanish_QoL_v1.2_Jessie.gba",
       "version": "1.2",
       "officialRom": "Team Rocket Jessie&James FINAL v1.2.gba",
       "download": "Jessie_James_Spanish_QoL_v1.2.bps"
+    },
+    {
+      "id": "qol",
+      "path": "patches/Jessie_James_Spanish_QoL_v1.2_836E76CA.bps",
+      "from": "16777216:836E76CA",
+      "to": "16777216:5CFD4FEA",
+      "bytes": 659143,
+      "crc": "03A7D18D",
+      "sha256": "2952740cf539b545c70710cbdc7de6061c9007766e62cffe71969aa694fc7172",
+      "output": "Jessie_James_Spanish_QoL_v1.2_Jessie.gba",
+      "version": "1.2",
+      "download": "Jessie_James_Spanish_QoL_v1.2_836E76CA.bps"
+    },
+    {
+      "id": "qol-upgrade",
+      "path": "patches/Jessie_James_Spanish_QoL_v1.2_AFC5A4C8_to_5CFD4FEA.bps",
+      "from": "16777216:AFC5A4C8",
+      "to": "16777216:5CFD4FEA",
+      "bytes": 68,
+      "crc": "24D65C70",
+      "sha256": "17757992cd003a316e1a0e3ecc2e24ab133745c872abcaffda36cd3d0ae587db",
+      "output": "Jessie_James_Spanish_QoL_v1.2_Jessie.gba",
+      "version": "1.2",
+      "download": "Jessie_James_Spanish_QoL_v1.2_AFC5A4C8_to_5CFD4FEA.bps"
     }
   ],
   "officialBase": "16777216:8EC990ED"

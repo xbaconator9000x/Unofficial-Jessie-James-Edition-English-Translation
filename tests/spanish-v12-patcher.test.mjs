@@ -11,10 +11,10 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const manifest = JSON.parse(load("patches/spanish-v12-save-fixes.json"));
 assert.equal(manifest.base, "16777216:836E76CA");
 assert.deepEqual(manifest.patches.filter(e => e.from === manifest.base).map(e => [e.id, e.to]), [
-  ["save", "16777216:8EC990ED"], ["legacy", "16777216:4CF2873A"], ["qol", "16777216:5CFD4FEA"]
+  ["save", "16777216:8EC990ED"], ["legacy", "16777216:4CF2873A"], ["qol", "16777216:7072405A"]
 ]);
 const official = JSON.parse(load("patches/spanish-releases.json"));
-assert.equal(selectSpanishRoute(official, manifest, manifest.base).target, "16777216:5CFD4FEA");
+assert.equal(selectSpanishRoute(official, manifest, manifest.base).target, "16777216:7072405A");
 assert.equal(selectSpanishRoute(official, manifest, manifest.base, "unknown").route, null);
 for (const edge of manifest.patches.filter(e => e.from === manifest.base)) {
   const bytes = load(edge.path);

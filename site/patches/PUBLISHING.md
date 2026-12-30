@@ -8,10 +8,10 @@ The four latest full BPS patches are pinned in `english-v12-save-fixes.json`, `s
 
 | Edition | Required base CRC32 | Jessie update output CRC32 |
 | --- | --- | --- |
-| English | 847DA691 | D7C09A78 |
-| Spanish | 8EC990ED | 5CFD4FEA |
-| Korean | 9526CB68 | D92E0E12 |
-| Simplified Chinese | F594C1EE | 2FF50402 |
+| English | 847DA691 | FB4F95C8 |
+| Spanish | 8EC990ED | 7072405A |
+| Korean | 9526CB68 | 0F06B3EA |
+| Simplified Chinese | F594C1EE | FD09B131 |
 
 The character option is experimental. The supplied patch bytes and manifests are verified; full campaign playthroughs have not been tested. Use a new game to select Jessie after the Hard Mode question. The v1.1 save converter is unchanged.
 

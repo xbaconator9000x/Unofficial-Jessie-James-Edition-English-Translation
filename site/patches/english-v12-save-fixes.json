@@ -5,10 +5,10 @@
       "id": "qol",
       "path": "patches/Jessie_James_English_QoL_v1.2_89DA40B6.bps",
       "from": "16777216:89DA40B6",
-      "to": "16777216:D7C09A78",
-      "bytes": 1000409,
-      "crc": "8EEE8137",
-      "sha256": "8650c6e19c3c77f13749d440b927b915ac1885d4fc6b87d021de19ca7a8886f0",
+      "to": "16777216:FB4F95C8",
+      "bytes": 1000527,
+      "crc": "F3E34510",
+      "sha256": "2e8ae72c0d7af87b68d0820e920e003b8581cb8ac02c6d0f5c26ef397afa06d7",
       "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
       "version": "1.2",
       "download": "Jessie_James_English_QoL_v1.2_89DA40B6.bps"
@@ -17,10 +17,10 @@
       "id": "qol",
       "path": "patches/Jessie_James_English_QoL_v1.2.bps",
       "from": "16777216:847DA691",
-      "to": "16777216:D7C09A78",
-      "bytes": 1000386,
-      "crc": "B75A8A32",
-      "sha256": "6219caf693dccd02f5659e11a18b0e7c87ddb95ff763ee62a99f10c01b2b8cc6",
+      "to": "16777216:FB4F95C8",
+      "bytes": 1000504,
+      "crc": "5B8A409C",
+      "sha256": "022053c81de6bbd0ca7238dde7db6620bc2ce88700f44a5e778601f19b0dfdb0",
       "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
       "version": "1.2",
       "download": "Jessie_James_English_QoL_v1.2.bps"
@@ -84,6 +84,19 @@
       "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
       "version": "1.2",
       "download": "Jessie_James_English_QoL_v1.2_24F8715A_to_D7C09A78.bps"
+    },
+    {
+      "id": "qol-upgrade",
+      "path": "patches/Jessie_James_English_QoL_v1.2_D7C09A78_to_FB4F95C8.bps",
+      "from": "16777216:D7C09A78",
+      "to": "16777216:FB4F95C8",
+      "bytes": 168,
+      "crc": "77DC61D0",
+      "sha256": "dbab4f1cbb9cc5f54b1813dd6891e45c49832cc2ff44134ec04be148b287c2de",
+      "output": "Jessie_James_English_QoL_v1.2_Jessie.gba",
+      "version": "1.2",
+      "download": "Jessie_James_English_QoL_v1.2_D7C09A78_to_FB4F95C8.bps",
+      "language": "English"
     }
   ],
   "officialBase": "16777216:847DA691",
@@ -94,6 +107,7 @@
     "16777216:9D8122BB": "7fc338b5f88840d74afc9e1663114062e2cdc948f4efd11176c98b6bf605ace0",
     "16777216:8F8AE9FA": "7ffe6f74c98e046d80482721a37722c95f41facb9dc60e0f604441e2cb488ca5",
     "16777216:24F8715A": "f2c27234123ff9fb1902cc304153a08cedad8422b54aa75e1eb128df13395cec",
-    "16777216:D7C09A78": "fd758f1cbe629deba0af7de71821ceb7018426a9521caf10535e221d490ebcf8"
+    "16777216:D7C09A78": "fd758f1cbe629deba0af7de71821ceb7018426a9521caf10535e221d490ebcf8",
+    "16777216:FB4F95C8": "38503ce9f81712d6bae0b210ff5654a07f9a86d7d29c91ec6902b1db81aa3e90"
   }
 }
